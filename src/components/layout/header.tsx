@@ -65,7 +65,7 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className="group/nav relative rounded-full px-3 py-2 text-[0.9375rem] whitespace-nowrap lg:px-4 text-ash transition-colors duration-300 hover:text-bone aria-[current=page]:text-bone"
+                className="group/nav relative rounded-full px-3 py-2 text-base font-semibold whitespace-nowrap lg:px-4 lg:text-[1.0625rem] text-ash transition-colors duration-300 hover:text-bone aria-[current=page]:text-bone"
               >
                 {item.label}
                 <span
@@ -114,7 +114,7 @@ export function Header() {
               key={item.href}
               href={item.href}
               aria-current={pathname === item.href ? "page" : undefined}
-              className="flex items-baseline justify-between border-b border-white/[0.07] py-5 font-display text-4xl font-medium tracking-[-0.01em] text-bone aria-[current=page]:text-filament"
+              className="flex items-baseline justify-between border-b border-white/[0.07] py-5 font-display text-4xl font-semibold tracking-[-0.01em] text-bone aria-[current=page]:text-filament"
               style={{ animation: open ? `menu-in 0.6s ${0.05 * i}s var(--ease-out-expo) both` : undefined }}
             >
               {item.label}

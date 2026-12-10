@@ -117,7 +117,10 @@ export function Hero({ actions }: { actions: ReactNode }) {
 
         <div className="mt-8 grid items-end gap-8 sm:mt-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p data-rise className="max-w-2xl text-lede text-ash">
+            <p
+              data-rise
+              className="max-w-2xl rounded-r-2xl border-l-2 border-filament bg-gradient-to-r from-filament/[0.12] via-filament/[0.05] to-transparent px-5 py-4 text-lede font-medium leading-relaxed text-bone shadow-[inset_1px_0_18px_rgb(232_16_26/0.08)] sm:px-6 sm:py-5"
+            >
               {hero.subhead}
             </p>
           </div>
