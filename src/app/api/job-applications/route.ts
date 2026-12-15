@@ -2,8 +2,6 @@ import { notifyJobApplication } from "@/lib/job-application-webhook";
 import { parseJobApplication } from "@/lib/job-application";
 import { rateLimited } from "@/lib/care-plan-server";
 
-export const runtime = "nodejs";
-
 const MAX_REQUEST_BYTES = 20_000;
 
 const fail = (message: string, status: number) => Response.json({ error: message }, { status });
