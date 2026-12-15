@@ -17,6 +17,7 @@ import { Pricing } from "@/sections/pricing";
 import { About } from "@/sections/about";
 import { Faq } from "@/sections/faq";
 import { FinalCta } from "@/sections/final-cta";
+import { HiringNotice, HiringSection } from "@/sections/home/hiring";
 
 export const metadata: Metadata = pageMetadata(seo.home);
 
@@ -30,6 +31,7 @@ export default function HomePage() {
     <>
       <JsonLd data={faqJsonLd(homeFaqs)} />
       <Hero actions={<CtaPair note={false} />} />
+      <HiringNotice />
       <WhyNow />
       <WhatWeAutomate />
       <LiveDemo />
@@ -39,6 +41,7 @@ export default function HomePage() {
       <DataTrust />
       <Pricing />
       <About />
+      <HiringSection />
       <Faq />
       <FinalCta />
     </>

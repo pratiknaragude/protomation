@@ -80,7 +80,7 @@ export const siteConfig = {
      */
     jurisdictionCity: "Mumbai" as string | null,
     /** Shown as "Last updated" on both pages. Change it whenever the text changes. */
-    lastUpdated: "14 November 2026",
+    lastUpdated: "15 December 2026",
   },
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/company/protomation-ai" },

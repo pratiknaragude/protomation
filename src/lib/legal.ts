@@ -53,6 +53,7 @@ export const privacyPolicy: LegalDoc = {
         "Only what you give us. We do not buy information about you, and we do not follow you around the internet.",
         [
           "When you use the \"Book a free call\" form: your name, business name, type of business, city, the range of enquiries you get, phone number, email address and whatever you write in the message. We also record that you agreed to be contacted, the exact words you agreed to and when, the page you sent the form from, and the campaign tags in the link if you arrived from an ad.",
+          "When you apply for contract project work: your name, email address, city, degree and salary expectation, along with the consent wording and time.",
           "When you message or call us on WhatsApp or by phone: your number and what you tell us.",
           "When you create an account: your email address, and your name if you give one. If you sign in with Google, Google passes us your name, email address and profile picture.",
         ],
@@ -63,6 +64,7 @@ export const privacyPolicy: LegalDoc = {
       blocks: [
         [
           "To reply to your enquiry by phone, WhatsApp or email, as you agreed on the form, and to send you a quote.",
+          "To review applications for contract project work and contact applicants about a suitable opportunity.",
           "To sign you in and keep you signed in.",
           "To keep records of work we have done and been paid for.",
         ],
@@ -83,7 +85,7 @@ export const privacyPolicy: LegalDoc = {
         "A handful of services keep this site running. Each one sees only what it needs:",
         [
           "Supabase — stores enquiries, accounts and the button counts described above.",
-          "n8n — sends us a notification when you submit the form.",
+          "n8n and the email service connected to it — send us notifications when you submit a form. If you apply for contract work, the application details pass through this workflow to our inbox.",
           "Vercel — hosts the site and serves this page.",
           "Meta (WhatsApp) — only if you message us on WhatsApp.",
           "Google — only if you choose to sign in with a Google account.",
@@ -95,6 +97,7 @@ export const privacyPolicy: LegalDoc = {
       heading: "How long we keep it",
       blocks: [
         "Enquiries that don't lead to working together: up to 12 months, then deleted.",
+        "Contract applications: only as long as needed to review applications and manage the role, then deleted unless we have a legal reason to keep a record.",
         "Client records: while we are working together, and afterwards for as long as we need them for tax and accounting.",
         "Accounts: until you ask us to close your account.",
         "Ask us to delete something sooner and we will, unless we are legally required to keep it.",
