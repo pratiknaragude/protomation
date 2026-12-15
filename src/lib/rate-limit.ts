@@ -4,22 +4,27 @@
  * the honeypot and minimum fill time do the rest. If spam ever gets through, add a
  * Vercel Firewall rate-limit rule on the contact page.
  */
-const hits = new Map<string, number[]>();
+const hits = new Map<string, { times: number[]; expiresAt: number }>();
+const MAX_KEYS = 5_000;
+let nextSweep = 0;
 
 /** Records an attempt for `key`. Returns true when this attempt is over the limit (block it). */
 export function rateLimit(key: string, { max, windowMs }: { max: number; windowMs: number }, now = Date.now()): boolean {
-  const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
-  const blocked = recent.length >= max;
-  if (!blocked) recent.push(now);
-  hits.set(key, recent);
-  // Keep the map from growing without bound on a long-lived instance
-  if (hits.size > 5_000) {
-    for (const [k, times] of hits) if (!times.some((t) => now - t < windowMs)) hits.delete(k);
+  if (now >= nextSweep) {
+    for (const [k, entry] of hits) if (entry.expiresAt <= now) hits.delete(k);
+    nextSweep = now + 10_000;
   }
-  return blocked;
+  const entry = hits.get(key);
+  if (!entry && hits.size >= MAX_KEYS) return true;
+  const recent = (entry?.times ?? []).filter((t) => now - t < windowMs);
+  if (recent.length >= max) return true;
+  recent.push(now);
+  hits.set(key, { times: recent, expiresAt: now + windowMs });
+  return false;
 }
 
 /** The caller's IP as Vercel reports it, for use as a rate-limit key. Never stored. */
 export function clientIp(headers: Headers): string {
-  return headers.get("x-forwarded-for")?.split(",")[0]?.trim() || headers.get("x-real-ip") || "unknown";
+  const ip = process.env.VERCEL === "1" ? headers.get("x-vercel-forwarded-for") : null;
+  return ip?.split(",")[0]?.trim().slice(0, 64) || "unknown";
 }

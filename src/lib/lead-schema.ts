@@ -55,12 +55,12 @@ const schema = z.object({
   name: required(120, "Enter your name."),
   businessName: required(200, "Enter your clinic or business name."),
   businessType: z.enum(businessTypes.map((b) => b.value) as [string, ...string[]], {
-    errorMap: () => ({ message: "Pick the type of business." }),
+    error: "Pick the type of business.",
   }),
   city: required(100, "Enter your city."),
   monthlyEnquiries: z
     .union([z.literal(""), z.enum(enquiryRanges.map((r) => r.value) as [string, ...string[]])], {
-      errorMap: () => ({ message: "Pick one of the ranges, or leave it blank." }),
+      error: "Pick one of the ranges, or leave it blank.",
     })
     .transform((s) => s || null),
   phone: z
@@ -79,7 +79,7 @@ const schema = z.object({
     .max(200)
     .regex(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, "Enter an email address like you@clinic.com."),
   message: optional(2000),
-  consent: z.literal("on", { errorMap: () => ({ message: "Tick the box so we can contact you about your enquiry." }) }),
+  consent: z.literal("on", { error: "Tick the box so we can contact you about your enquiry." }),
   sourcePath: text(200).transform((s) => (s.startsWith("/") && !s.startsWith("//") ? s : null)),
   utm_source: optional(100),
   utm_medium: optional(100),

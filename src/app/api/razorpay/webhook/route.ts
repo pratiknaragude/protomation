@@ -1,6 +1,7 @@
 import {
   bestEffort, env, hmacHex, json, notifyOwner, safeEqual, unixToIso, upsertSubscriber,
 } from "@/lib/care-plan-server";
+import { readBody, RequestBodyError } from "@/lib/request-body";
 import { isBilling } from "@/lib/care-plan";
 
 type Entity = {
@@ -23,13 +24,19 @@ export async function POST(req: Request) {
   const secret = env("RAZORPAY_WEBHOOK_SECRET");
   if (!secret) return json({ error: "Not configured" }, 503);
 
-  const raw = await req.text();
+  let raw: string;
+  try {
+    raw = await readBody(req, 512 * 1024);
+  } catch (error) {
+    return json({ error: "Invalid webhook body" }, error instanceof RequestBodyError ? error.status : 400);
+  }
   const signature = req.headers.get("x-razorpay-signature") ?? "";
   if (!signature || !safeEqual(hmacHex(secret, raw), signature)) return json({ error: "Bad signature" }, 400);
 
   let event: { event?: string; payload?: { subscription?: { entity?: Entity } } };
   try {
     event = JSON.parse(raw);
+    if (!event || typeof event !== "object" || Array.isArray(event)) return json({ error: "Bad body" }, 400);
   } catch {
     return json({ error: "Bad body" }, 400);
   }
@@ -54,9 +61,9 @@ export async function POST(req: Request) {
       status,
       current_period_end: unixToIso(sub.current_end),
     });
-  } catch (err) {
+  } catch {
     // A 500 makes Razorpay retry, which is what we want when the write failed
-    console.error("[razorpay] could not save subscriber", err);
+    console.error("[razorpay] could not save subscriber");
     return json({ error: "Could not save" }, 500);
   }
 

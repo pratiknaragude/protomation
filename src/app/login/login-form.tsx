@@ -129,8 +129,8 @@ export function LoginForm({ returnTo }: { returnTo?: string }) {
                 type="password"
                 required
                 autoComplete="new-password"
-                minLength={6}
-                placeholder="At least 6 characters"
+                minLength={12}
+                placeholder="At least 12 characters"
                 className={`${field} mt-2 h-12`}
               />
             </div>

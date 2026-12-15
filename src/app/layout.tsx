@@ -10,7 +10,6 @@ import { Preloader } from "@/components/fx/preloader";
 import { JsonLd } from "@/components/json-ld";
 import { EventTracker } from "@/components/event-tracker";
 import { AuthProvider } from "@/components/auth/auth-provider";
-import { createClient } from "@/lib/supabase/server";
 
 // Fontshare variable fonts, downloaded by scripts/fetch-fonts.mjs (see the note there on licensing)
 const display = localFont({
@@ -146,20 +145,7 @@ const websiteJsonLd = {
  */
 const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');var s=function(){d.dataset.preloaded='true';d.classList.add('quick-intro')};try{if(!matchMedia('(hover: hover) and (pointer: fine)').matches||sessionStorage.getItem('protomation:preloaded'))s()}catch(e){s()}})();`;
 
-export const instant = false;
-
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  let user = null;
-  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) {
-    try {
-      const supabase = await createClient();
-      const { data } = await supabase.auth.getUser();
-      user = data.user;
-    } catch {
-      // Auth not configured yet — site works without it
-    }
-  }
-
+export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
@@ -168,7 +154,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: motionBootScript }} />
       </head>
       <body className="min-h-svh overflow-x-clip">
-        <AuthProvider initialUser={user}>
+        <AuthProvider>
           <a
             href="#main"
             className="fixed top-3 left-3 z-[90] -translate-y-20 rounded-full bg-volt px-4 py-2 font-medium text-void focus:translate-y-0"

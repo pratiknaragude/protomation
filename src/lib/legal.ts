@@ -75,7 +75,7 @@ export const privacyPolicy: LegalDoc = {
       heading: "Cookies and counting",
       blocks: [
         "This site sets cookies for one purpose: so that signing in works and you stay signed in.",
-        "We count clicks on our main buttons (booking a call, WhatsApp, the demo line), uses of the calculator and form submissions, in our own database. Each count is the button's name, the page and the time. No cookies, no IP addresses and nothing that identifies you are stored with it.",
+        "We count clicks on our main buttons (booking a call, WhatsApp, the demo line), uses of the calculator and form submissions in our own database. Each record contains the event type, page and time. We do not store IP addresses or account identifiers in those records.",
         "There is no advertising and there are no tracking pixels anywhere on this site.",
       ],
     },

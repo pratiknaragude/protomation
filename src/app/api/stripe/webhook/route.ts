@@ -1,16 +1,18 @@
 import {
   bestEffort, env, hmacHex, json, notifyOwner, safeEqual, unixToIso, upsertSubscriber,
 } from "@/lib/care-plan-server";
+import { readBody, RequestBodyError } from "@/lib/request-body";
 import { isBilling } from "@/lib/care-plan";
 
 type Meta = Record<string, string>;
 
 /** Checks Stripe's `t=…,v1=…` header: HMAC of "t.body", within five minutes. */
 function validSignature(raw: string, header: string, secret: string): boolean {
-  const parts = Object.fromEntries(header.split(",").map((p) => p.split("=") as [string, string]));
-  const t = Number(parts.t);
-  if (!parts.v1 || !Number.isFinite(t) || Math.abs(Date.now() / 1000 - t) > 300) return false;
-  return safeEqual(hmacHex(secret, `${t}.${raw}`), parts.v1);
+  const parts = header.split(",").map((part) => part.trim());
+  const timestamp = parts.find((part) => /^t=\d+$/.test(part))?.slice(2);
+  if (!timestamp || Math.abs(Date.now() / 1000 - Number(timestamp)) > 300) return false;
+  const expected = hmacHex(secret, `${timestamp}.${raw}`);
+  return parts.some((part) => part.startsWith("v1=") && safeEqual(expected, part.slice(3)));
 }
 
 const SUB_STATUS: Record<string, string> = {
@@ -26,7 +28,12 @@ export async function POST(req: Request) {
   const secret = env("STRIPE_WEBHOOK_SECRET");
   if (!secret) return json({ error: "Not configured" }, 503);
 
-  const raw = await req.text();
+  let raw: string;
+  try {
+    raw = await readBody(req, 512 * 1024);
+  } catch (error) {
+    return json({ error: "Invalid webhook body" }, error instanceof RequestBodyError ? error.status : 400);
+  }
   if (!validSignature(raw, req.headers.get("stripe-signature") ?? "", secret)) {
     return json({ error: "Bad signature" }, 400);
   }
@@ -34,13 +41,18 @@ export async function POST(req: Request) {
   let event: { type?: string; data?: { object?: Record<string, unknown> } };
   try {
     event = JSON.parse(raw);
+    if (!event || typeof event !== "object" || Array.isArray(event)) return json({ error: "Bad body" }, 400);
   } catch {
     return json({ error: "Bad body" }, 400);
   }
   const obj = event.data?.object ?? {};
 
   try {
-    if (event.type === "checkout.session.completed" && typeof obj.subscription === "string") {
+    if (
+      (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") &&
+      typeof obj.subscription === "string" &&
+      (obj.payment_status === "paid" || obj.payment_status === "no_payment_required")
+    ) {
       const m = (obj.metadata ?? {}) as Meta;
       const billing = isBilling(m.billing) ? m.billing : undefined;
       await upsertSubscriber({
@@ -73,8 +85,8 @@ export async function POST(req: Request) {
         current_period_end: unixToIso(obj.current_period_end ?? item?.current_period_end),
       });
     }
-  } catch (err) {
-    console.error("[stripe] could not save subscriber", err);
+  } catch {
+    console.error("[stripe] could not save subscriber");
     return json({ error: "Could not save" }, 500);
   }
   return json({ ok: true });

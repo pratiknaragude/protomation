@@ -3,7 +3,8 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { User } from "@supabase/supabase-js";
 
-type AuthCtx = { user: User | null; loading: boolean };
+type Account = { email?: string; name?: string };
+type AuthCtx = { user: Account | null; loading: boolean };
 
 const Ctx = createContext<AuthCtx>({ user: null, loading: true });
 
@@ -11,19 +12,18 @@ const configured = !!(
   process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 );
 
-export function AuthProvider({ initialUser, children }: { initialUser: User | null; children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(initialUser);
-  const [loading, setLoading] = useState(configured && !initialUser);
+function toAccount(user: User): Account {
+  const name: unknown = user.user_metadata?.full_name;
+  return { email: user.email, name: typeof name === "string" ? name : undefined };
+}
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<Account | null>(null);
+  const [loading, setLoading] = useState(configured);
 
   /**
-   * The Supabase browser client is ~68 KB and the homepage used 18% of it. The server
-   * already read the session and handed us `initialUser`, so the first render is
-   * correct without it: all this subscription adds is reacting to a session that
-   * changes later — a sign-out, a token refresh, another tab. None of that can happen
-   * before the page is interactive, so the import waits for an idle moment.
-   *
-   * The proxy refreshes the session cookie on every request independently, so a few
-   * seconds without the client running costs nothing.
+   * The marketing pages can render without waiting for authentication. Load the
+   * browser client at idle to show the visitor's account and react to changes.
    */
   useEffect(() => {
     if (!configured) return;
@@ -36,7 +36,7 @@ export function AuthProvider({ initialUser, children }: { initialUser: User | nu
       const {
         data: { subscription },
       } = createClient().auth.onAuthStateChange((_event, session) => {
-        setUser(session?.user ?? null);
+        setUser(session?.user ? toAccount(session.user) : null);
         setLoading(false);
       });
       unsubscribe = () => subscription.unsubscribe();

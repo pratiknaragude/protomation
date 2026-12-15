@@ -8,7 +8,7 @@ import { privacyPolicy } from "@/lib/legal";
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
   description:
-    "What Protomation.ai collects, why, who else handles it and what you can ask us to delete. No analytics, no tracking, no selling your data.",
+    "What Protomation.ai collects, how we use it, and how to request deletion of your data.",
   path: "/privacy",
 });
 

@@ -15,13 +15,10 @@ export type LeadState = {
   values?: Record<string, string>;
 };
 
-/** Faster than this, it's a script filling the form, not a person. */
-const MIN_FILL_MS = 3_000;
-
 /**
  * Handles the "Book a free call" form (COPY.md §11). A valid lead is recorded in
  * Supabase and sent to n8n at the same time; the visitor sees success if either worked.
- * Bots that fill the hidden field or submit inhumanly fast are told it worked and dropped.
+ * Bots that fill the hidden field are told it worked and dropped.
  */
 export async function submitLead(_prev: LeadState, form: FormData): Promise<LeadState> {
   const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? "";
@@ -30,15 +27,10 @@ export async function submitLead(_prev: LeadState, form: FormData): Promise<Lead
     message: `Thanks, ${firstName(name)}. We'll reply ${siteConfig.contact.responseTime} to fix a time for your call.`,
   });
 
-  const name = String(form.get("name") ?? "");
-  const startedAt = Number(form.get("startedAt"));
-  if (String(form.get("website") ?? "") || (startedAt && Date.now() - startedAt < MIN_FILL_MS)) {
-    return success(name);
-  }
-
   if (rateLimit(`lead:${clientIp(await headers())}`, { max: 5, windowMs: 10 * 60_000 })) {
     return { status: "error", message: "Too many attempts. Message us on WhatsApp instead." };
   }
+  if (form.get("website")) return { status: "success", message: "Thanks. We’ll be in touch." };
 
   const parsed = parseLead(form);
   if (!parsed.ok) {
@@ -50,7 +42,11 @@ export async function submitLead(_prev: LeadState, form: FormData): Promise<Lead
     return {
       status: "error",
       message: "Your request didn't go through. Try again, or message us on WhatsApp.",
-      values: Object.fromEntries([...form.entries()].filter((e): e is [string, string] => typeof e[1] === "string")),
+      values: {
+        name: parsed.lead.name, businessName: parsed.lead.businessName, businessType: parsed.lead.businessType,
+        city: parsed.lead.city, monthlyEnquiries: parsed.lead.monthlyEnquiries ?? "", phone: parsed.lead.phone,
+        email: parsed.lead.email, message: parsed.lead.message ?? "", consent: "on",
+      },
     };
   }
   return success(parsed.lead.name);

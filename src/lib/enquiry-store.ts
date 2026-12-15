@@ -1,15 +1,12 @@
+import "server-only";
 import type { Lead } from "@/lib/lead-schema";
 
 /**
  * Leads live in the Protomation Supabase project, in public.protomation_enquiries
  * (supabase/protomation_enquiries.sql, extended by supabase/2026-11-front-desk-leads.sql).
  *
- * The site writes with the publishable/anon key, which is meant to be public. The
- * table's only policy lets it INSERT, so it can't read leads back, change or delete
- * them; reading needs the service role, i.e. the Supabase dashboard.
- *
- * SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY override the auth project's variables when
- * leads should go to a different project.
+ * Prefer the storage project's server-only key. Existing deployments can keep
+ * using their configured public key until the private-writes migration is applied.
  */
 export function supabaseTarget(): { url: string; key: string } {
   const pick = (...names: string[]) => {
@@ -20,24 +17,21 @@ export function supabaseTarget(): { url: string; key: string } {
     return undefined;
   };
   const url = pick("SUPABASE_URL", "NEXT_PUBLIC_SUPABASE_URL");
-  const key = pick("SUPABASE_PUBLISHABLE_KEY", "NEXT_PUBLIC_SUPABASE_ANON_KEY");
+  const key = pick("SUPABASE_FORM_WRITE_KEY", "SUPABASE_PUBLISHABLE_KEY", "NEXT_PUBLIC_SUPABASE_ANON_KEY");
   if (!url || !key) {
-    throw new Error(
-      "Supabase is not configured: set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY " +
-        "(or SUPABASE_URL / SUPABASE_PUBLISHABLE_KEY to record leads in a different project)",
-    );
+    throw new Error("Supabase form storage is not configured");
   }
   return { url, key };
 }
 
-/** Inserts one row without asking for it back (the insert-only policy would refuse to return it). */
-export async function insertRow(table: string, row: Record<string, unknown>) {
+/** Inserts one row without returning personal data to the application. */
+export async function insertRow(table: "protomation_enquiries" | "protomation_site_events", row: Record<string, unknown>) {
   const { url, key } = supabaseTarget();
   const res = await fetch(`${url}/rest/v1/${table}`, {
     method: "POST",
     headers: {
       apikey: key,
-      // Legacy anon keys are JWTs and go in Authorization too; new sb_publishable_ keys are not JWTs
+      // Legacy JWT keys also go in Authorization. New API keys go in apikey only.
       ...(key.startsWith("eyJ") ? { Authorization: `Bearer ${key}` } : {}),
       "Content-Type": "application/json",
       Prefer: "return=minimal",
@@ -46,8 +40,7 @@ export async function insertRow(table: string, row: Record<string, unknown>) {
     signal: AbortSignal.timeout(10_000),
   });
   if (!res.ok) {
-    const body = await res.text().catch(() => "");
-    throw new Error(`Supabase responded ${res.status}: ${body.slice(0, 300)}`);
+    throw new Error(`Supabase responded ${res.status}`);
   }
 }
 

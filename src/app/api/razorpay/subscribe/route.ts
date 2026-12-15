@@ -1,19 +1,24 @@
-import { NOT_READY, env, json, parseCheckout, rateLimited } from "@/lib/care-plan-server";
+import { NOT_READY, env, json, checkoutInput, checkoutLimited } from "@/lib/care-plan-server";
+import { hasSameOrigin } from "@/lib/request-body";
 import { createClient } from "@/lib/supabase/server";
 
 /** Creates a Razorpay Subscription for the chosen billing period; the browser then opens Checkout. */
 export async function POST(req: Request) {
-  if (rateLimited(req)) return json({ error: "Too many attempts. Please try again in a minute." }, 429);
+  if (env("CARE_PLAN_CHECKOUT_ENABLED") !== "true") return NOT_READY();
+  if (!hasSameOrigin(req)) return json({ error: "Start checkout from our website." }, 403);
 
-  const supabase = await createClient();
-  const { data: { user } } = await supabase.auth.getUser();
+  const user = await createClient().then((supabase) => supabase.auth.getUser())
+    .then(({ data }) => data.user).catch(() => null);
   if (!user) return json({ error: "Please sign in before subscribing." }, 401);
 
   const keyId = env("RAZORPAY_KEY_ID");
   const keySecret = env("RAZORPAY_KEY_SECRET");
   if (!keyId || !keySecret) return NOT_READY();
 
-  const parsed = parseCheckout(await req.json().catch(() => null));
+  if (checkoutLimited(req, user.id)) return json({ error: "Too many attempts. Please try again in a minute." }, 429);
+  const input = await checkoutInput(req);
+  if (input.response) return input.response;
+  const { parsed } = input;
   if ("error" in parsed) return json({ error: parsed.error }, 400);
   if ("honeypot" in parsed) return json({ ok: true });
 
@@ -36,12 +41,13 @@ export async function POST(req: Request) {
       notes: { name, email, phone, businessName, billing: parsed.billing, user_id: user.id },
     }),
     signal: AbortSignal.timeout(15_000),
-  });
+  }).catch(() => null);
 
-  if (!res.ok) {
-    console.error("[razorpay] create subscription failed", res.status, (await res.text()).slice(0, 300));
+  if (!res?.ok) {
+    console.error("[razorpay] create subscription failed", res?.status);
     return json({ error: "We couldn't start checkout. Please try again or contact us." }, 502);
   }
-  const sub = (await res.json()) as { id: string };
+  const sub = (await res.json().catch(() => null)) as { id?: string } | null;
+  if (!sub?.id) return json({ error: "We couldn't start checkout." }, 502);
   return json({ subscriptionId: sub.id, keyId: env("NEXT_PUBLIC_RAZORPAY_KEY_ID") || keyId });
 }

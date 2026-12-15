@@ -75,15 +75,15 @@ Until the variable is set, `GoogleButton` falls back to the old redirect, so sig
 
 The form on `/contact` posts to the `submitLead` server action (`src/app/actions.ts`):
 
-1. Bots are dropped quietly: a hidden honeypot field, a 3-second minimum fill time, and 5 attempts per 10 minutes per IP.
+1. A hidden honeypot catches basic bots. Each server instance limits submissions to 5 attempts per 10 minutes per IP.
 2. `parseLead` (`src/lib/lead-schema.ts`, zod) validates the fields, normalises the phone to E.164 and refuses any lead without consent. The exact consent sentence and its timestamp are stored with the lead.
-3. `deliverLead` saves the lead to Supabase (`public.protomation_enquiries`, insert-only RLS) and POSTs it to the n8n webhook in `N8N_LEAD_WEBHOOK_URL` **at the same time**. The visitor sees success if either worked, and an error only when neither did.
+3. `deliverLead` saves the lead to Supabase with the server-only `SUPABASE_FORM_WRITE_KEY` and POSTs it to `N8N_LEAD_WEBHOOK_URL` in parallel. The visitor sees success if either succeeds.
 
 With JavaScript the form keeps the visitor's answers after an error; without JavaScript it still posts as a plain HTML form.
 
-**Counting** is first-party: buttons marked `data-event="…"` and a few components call `trackEvent()` (`src/lib/analytics.ts`), which posts to `/api/event`. That stores the event name, a short label and the page path in `public.protomation_site_events`, with no cookies and no IP address. To read the counts, use the query at the bottom of `supabase/2026-11-protomation-site-events.sql`.
+**Counting** is first-party. `trackEvent()` posts to `/api/event`, which stores the event name, known page path and timestamp in `public.protomation_site_events`. To read the counts, use the query in `supabase/2026-11-protomation-site-events.sql`.
 
-**Database setup:** run `supabase/protomation_enquiries.sql`, then `2026-11-front-desk-leads.sql`, then `2026-11-protomation-site-events.sql`. All three can be re-run safely.
+**Database setup:** run `supabase/protomation_enquiries.sql`, `2026-11-front-desk-leads.sql`, `2026-11-protomation-site-events.sql`, then `2026-12-private-form-writes.sql`. Existing deployments keep using their configured public key until a server write key is provided. Before running the final migration, set and verify `SUPABASE_FORM_WRITE_KEY` against the project at `SUPABASE_URL` (or `NEXT_PUBLIC_SUPABASE_URL` if that override is empty). The final migration revokes public table access. Use a dedicated project for form storage where possible. A Supabase secret key has broad access to its project.
 
 ## Project structure
 

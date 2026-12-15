@@ -22,8 +22,7 @@ export function LeadForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const tracked = useRef(false);
 
-  // Fill the hidden context fields once the page is interactive. The start time lets the
-  // server drop submissions faster than a person could type; the rest is stored with the lead.
+  // Fill the hidden context fields once the page is interactive.
   useEffect(() => {
     const form = formRef.current;
     if (!form) return;
@@ -32,9 +31,6 @@ export function LeadForm() {
       const input = form.elements.namedItem(name);
       if (input instanceof HTMLInputElement) input.value = value;
     };
-    // Only the first time: a person correcting a field and resending must never look like a bot
-    const started = form.elements.namedItem("startedAt");
-    if (started instanceof HTMLInputElement && !started.value) started.value = String(Date.now());
     set("sourcePath", location.pathname);
     for (const key of UTM_KEYS) set(key, params.get(key) ?? "");
   }, [state.status]);
@@ -192,7 +188,6 @@ export function LeadForm() {
       </div>
 
       {/* Context the server stores with the lead */}
-      <input type="hidden" name="startedAt" />
       <input type="hidden" name="sourcePath" />
       {UTM_KEYS.map((key) => (
         <input key={key} type="hidden" name={key} />

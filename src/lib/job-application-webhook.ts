@@ -7,7 +7,7 @@ export async function notifyJobApplication(
   consentAt: string,
 ) {
   const url = process.env.N8N_JOB_APPLICATION_WEBHOOK_URL?.trim();
-  const secret = process.env.N8N_JOB_APPLICATION_WEBHOOK_SECRET?.trim() || process.env.N8N_LEAD_WEBHOOK_SECRET?.trim();
+  const secret = process.env.N8N_JOB_APPLICATION_WEBHOOK_SECRET?.trim();
   if (!url) throw new Error("Application notifications are not configured");
   const degree = degreeOptions.find((option) => option.value === application.degree)?.label ?? application.degree;
 
@@ -30,6 +30,7 @@ export async function notifyJobApplication(
       sourcePath: "/#contract-ml-role",
     }),
     signal: AbortSignal.timeout(10_000),
+    redirect: "error",
   });
 
   if (!response.ok) throw new Error(`n8n webhook responded ${response.status}`);

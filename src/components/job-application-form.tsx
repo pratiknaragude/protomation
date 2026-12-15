@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { field } from "@/components/ui/field";
@@ -12,16 +12,10 @@ const chevron =
   "appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%23999%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22m4 6 4 4 4-4%22/></svg>')] bg-[position:right_1rem_center] bg-no-repeat pr-12";
 
 export function JobApplicationForm() {
-  const formRef = useRef<HTMLFormElement>(null);
   const [pending, setPending] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState(false);
   const [sent, setSent] = useState(false);
-
-  useEffect(() => {
-    const startedAt = formRef.current?.elements.namedItem("startedAt");
-    if (startedAt instanceof HTMLInputElement) startedAt.value = String(Date.now());
-  }, []);
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -41,7 +35,6 @@ export function JobApplicationForm() {
           degree: formData.get("degree"),
           salaryExpectation: formData.get("salaryExpectation"),
           consent: formData.has("consent"),
-          startedAt: formData.get("startedAt"),
           website: formData.get("website"),
         }),
       });
@@ -49,7 +42,6 @@ export function JobApplicationForm() {
       if (!response.ok || !result.success) throw new Error(result.error || "We couldn’t send your application.");
       setSent(true);
       setMessage("Thanks for applying. We’ll review your details and email you if your experience fits an upcoming project.");
-      formRef.current?.reset();
     } catch (cause) {
       setError(true);
       const text = cause instanceof Error ? cause.message : "We couldn’t send your application. Please try again.";
@@ -69,7 +61,7 @@ export function JobApplicationForm() {
   }
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} className="space-y-5">
+    <form onSubmit={onSubmit} className="space-y-5">
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="applicant-name" className={label}>Your name</label>
@@ -99,7 +91,7 @@ export function JobApplicationForm() {
 
       <div>
         <label htmlFor="applicant-salary" className={label}>Salary expectation <span className="normal-case text-smoke/80">(₹ per month)</span></label>
-        <input id="applicant-salary" name="salaryExpectation" type="number" inputMode="numeric" min="1" max="100000000" step="1000" required placeholder="e.g. 50000" className={`${field} h-14`} />
+        <input id="applicant-salary" name="salaryExpectation" type="number" inputMode="numeric" min="1" max="100000000" step="1" required placeholder="e.g. 50000" className={`${field} h-14`} />
       </div>
 
       <div>
@@ -112,7 +104,6 @@ export function JobApplicationForm() {
         </label>
       </div>
 
-      <input type="hidden" name="startedAt" defaultValue="" />
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label htmlFor="applicant-website">Leave this empty</label>
         <input id="applicant-website" name="website" tabIndex={-1} autoComplete="off" />

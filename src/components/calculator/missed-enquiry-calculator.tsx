@@ -48,7 +48,7 @@ export function MissedEnquiryCalculator({ vertical, initialPreset }: Props) {
   const touched = () => {
     if (counted.current) return;
     counted.current = true;
-    trackEvent("calculator_used", preset);
+    trackEvent("calculator_used");
   };
 
   const choose = (id: string) => {

@@ -30,7 +30,7 @@ export function UserMenu({ variant = "header" }: { variant?: "header" | "footer"
     );
   }
 
-  const initials = (user.user_metadata?.full_name || user.email || "U")
+  const initials = (user.name || user.email || "U")
     .split(" ")
     .map((w: string) => w[0])
     .join("")

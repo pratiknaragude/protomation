@@ -1,3 +1,4 @@
+import "server-only";
 import type { Lead } from "@/lib/lead-schema";
 
 /**
@@ -17,12 +18,12 @@ export async function notifyLead(lead: Lead): Promise<"sent" | "skipped"> {
     method: "POST",
     headers: { "content-type": "application/json", ...(secret ? { "x-protomation-secret": secret } : {}) },
     body: JSON.stringify({ event: "lead.created", receivedAt: new Date().toISOString(), lead }),
+    redirect: "error",
     // Don't leave the visitor watching a spinner if the workflow stalls
     signal: AbortSignal.timeout(10_000),
   });
   if (!res.ok) {
-    const body = await res.text().catch(() => "");
-    throw new Error(`n8n webhook responded ${res.status}: ${body.slice(0, 300)}`);
+    throw new Error(`n8n webhook responded ${res.status}`);
   }
   return "sent";
 }

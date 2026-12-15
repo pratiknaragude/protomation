@@ -12,7 +12,7 @@ export function EventTracker() {
     const onClick = (e: MouseEvent) => {
       const el = (e.target as Element | null)?.closest?.<HTMLElement>("[data-event]");
       const name = el?.dataset.event;
-      if (isAnalyticsEvent(name)) trackEvent(name, el?.textContent?.trim());
+      if (isAnalyticsEvent(name)) trackEvent(name);
     };
     document.addEventListener("click", onClick, { capture: true });
     return () => document.removeEventListener("click", onClick, { capture: true });

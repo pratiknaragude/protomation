@@ -4,6 +4,7 @@ import Script from "next/script";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/browser";
+import { safeReturnPath } from "@/lib/safe-return-path";
 
 /**
  * "Continue with Google" via Google Identity Services rather than Supabase's OAuth
@@ -117,7 +118,7 @@ export function GoogleButton({ returnTo }: { returnTo?: string }) {
             }
             // The header and the Care Plan pages read the user on the server, so the
             // tree has to be refetched, not just navigated to.
-            router.push(destination.current || "/");
+            router.push(safeReturnPath(destination.current));
             router.refresh();
           },
         });
@@ -148,7 +149,7 @@ export function GoogleButton({ returnTo }: { returnTo?: string }) {
     await supabase.auth.signInWithOAuth({
       provider: "google",
       options: {
-        redirectTo: `${window.location.origin}/auth/callback?redirect=${encodeURIComponent(returnTo || "/")}`,
+        redirectTo: `${window.location.origin}/auth/callback?redirect=${encodeURIComponent(safeReturnPath(returnTo))}`,
       },
     });
   }, [returnTo]);

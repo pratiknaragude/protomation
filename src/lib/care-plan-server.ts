@@ -1,6 +1,8 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import type { Billing, Provider } from "@/lib/care-plan";
+import { clientIp, rateLimit } from "@/lib/rate-limit";
+import { readJson, RequestBodyError } from "@/lib/request-body";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -33,16 +35,19 @@ export function parseCheckout(
   return { billing, customer: { name, email, phone: str("phone", 40), businessName: str("businessName") } };
 }
 
-/** A small per-IP limiter. Per server instance only, which is enough to blunt casual abuse. */
-const hits = new Map<string, number[]>();
-export function rateLimited(req: Request, max = 6, windowMs = 60_000): boolean {
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < windowMs);
-  recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 5000) hits.clear();
-  return recent.length > max;
+export function checkoutLimited(req: Request, userId: string) {
+  const options = { max: 6, windowMs: 60_000 };
+  return rateLimit(`checkout:ip:${clientIp(req.headers)}`, options)
+    || rateLimit(`checkout:user:${userId}`, options);
+}
+
+export async function checkoutInput(req: Request) {
+  try {
+    return { parsed: parseCheckout(await readJson(req, 8192)) } as const;
+  } catch (error) {
+    return { response: json({ error: "Invalid checkout request." },
+      error instanceof RequestBodyError ? error.status : 400) } as const;
+  }
 }
 
 export function safeEqual(a: string, b: string): boolean {
@@ -90,7 +95,7 @@ export async function upsertSubscriber(row: SubscriberRow) {
     body: JSON.stringify({ ...row, updated_at: new Date().toISOString() }),
     signal: AbortSignal.timeout(10_000),
   });
-  if (!res.ok) throw new Error(`Supabase responded ${res.status}: ${(await res.text().catch(() => "")).slice(0, 300)}`);
+  if (!res.ok) throw new Error(`Supabase responded ${res.status}`);
 }
 
 /**
@@ -112,6 +117,7 @@ export async function notifyOwner(c: Customer, provider: Provider, billing: Bill
       billing,
     }),
     signal: AbortSignal.timeout(20_000),
+    redirect: "error",
   });
   if (!res.ok) throw new Error(`n8n webhook responded ${res.status}`);
 }
@@ -120,11 +126,13 @@ export async function notifyOwner(c: Customer, provider: Provider, billing: Bill
 export async function bestEffort(label: string, fn: () => Promise<void>) {
   try {
     await fn();
-  } catch (err) {
-    console.error(`[care-plan] ${label} failed`, err);
+  } catch {
+    console.error(`[care-plan] ${label} failed`);
   }
 }
 
 const iso = (unixSeconds: unknown) =>
-  typeof unixSeconds === "number" ? new Date(unixSeconds * 1000).toISOString() : null;
+  typeof unixSeconds === "number" && Number.isFinite(unixSeconds) && Math.abs(unixSeconds) <= 8.64e12
+    ? new Date(unixSeconds * 1000).toISOString()
+    : null;
 export { iso as unixToIso };

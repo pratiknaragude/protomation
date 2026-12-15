@@ -14,8 +14,8 @@ type Deps = {
  */
 export async function deliverLead(lead: Lead, { save, notify }: Deps): Promise<"ok" | "failed"> {
   const [stored, notified] = await Promise.allSettled([save(lead), notify(lead)]);
-  if (stored.status === "rejected") console.error("[lead] Supabase save failed", stored.reason);
-  if (notified.status === "rejected") console.error("[lead] n8n notification failed", notified.reason);
+  if (stored.status === "rejected") console.error("[lead] Supabase save failed");
+  if (notified.status === "rejected") console.error("[lead] n8n notification failed");
   const wasNotified = notified.status === "fulfilled" && notified.value === "sent";
   return stored.status === "fulfilled" || wasNotified ? "ok" : "failed";
 }
