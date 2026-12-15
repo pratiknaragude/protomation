@@ -59,7 +59,7 @@ export function LoginForm({ returnTo }: { returnTo?: string }) {
           <form action={loginAction} className="space-y-4">
             <input type="hidden" name="returnTo" value={returnTo || "/"} />
             <div>
-              <label htmlFor="login-email" className="block text-xs font-semibold uppercase tracking-widest text-smoke">
+              <label htmlFor="login-email" className="block text-sm font-medium text-smoke">
                 Email
               </label>
               <input
@@ -73,7 +73,7 @@ export function LoginForm({ returnTo }: { returnTo?: string }) {
               />
             </div>
             <div>
-              <label htmlFor="login-password" className="block text-xs font-semibold uppercase tracking-widest text-smoke">
+              <label htmlFor="login-password" className="block text-sm font-medium text-smoke">
                 Password
               </label>
               <input
@@ -93,7 +93,7 @@ export function LoginForm({ returnTo }: { returnTo?: string }) {
         ) : (
           <form action={signupAction} className="space-y-4">
             <div>
-              <label htmlFor="signup-name" className="block text-xs font-semibold uppercase tracking-widest text-smoke">
+              <label htmlFor="signup-name" className="block text-sm font-medium text-smoke">
                 Name
               </label>
               <input
@@ -106,7 +106,7 @@ export function LoginForm({ returnTo }: { returnTo?: string }) {
               />
             </div>
             <div>
-              <label htmlFor="signup-email" className="block text-xs font-semibold uppercase tracking-widest text-smoke">
+              <label htmlFor="signup-email" className="block text-sm font-medium text-smoke">
                 Email
               </label>
               <input
@@ -120,7 +120,7 @@ export function LoginForm({ returnTo }: { returnTo?: string }) {
               />
             </div>
             <div>
-              <label htmlFor="signup-password" className="block text-xs font-semibold uppercase tracking-widest text-smoke">
+              <label htmlFor="signup-password" className="block text-sm font-medium text-smoke">
                 Password
               </label>
               <input

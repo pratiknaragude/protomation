@@ -12,7 +12,7 @@ import { siteConfig } from "@/site.config";
 const initial: LeadState = { status: "idle", message: "" };
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign"] as const;
 
-const label = "mb-2 block text-xs font-semibold uppercase tracking-widest text-smoke";
+const label = "mb-2 block text-sm font-medium text-smoke";
 const chevron =
   "appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%23999%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22m4 6 4 4 4-4%22/></svg>')] bg-[position:right_1rem_center] bg-no-repeat pr-12";
 
@@ -61,11 +61,10 @@ export function LeadForm() {
   if (state.status === "success") {
     return (
       <div role="status" className="rounded-panel border border-white/[0.08] bg-white/[0.02] p-8 sm:p-10">
-        <span aria-hidden="true" className="block size-3 rounded-full bg-volt shadow-[0_0_24px_6px_rgb(255_212_0/0.45)]" />
-        <p className="mt-6 font-display text-title font-semibold text-bone">{state.message}</p>
+        <p className="font-display text-title font-semibold text-bone">{state.message}</p>
         {siteConfig.contact.whatsapp && (
           <p className="mt-3 text-ash">
-            Want to speed things up?{" "}
+            Have a question?{" "}
             <a
               href={siteConfig.contact.whatsappUrl}
               target="_blank"
@@ -97,9 +96,9 @@ export function LeadForm() {
 
   return (
     <form ref={formRef} action={action} onSubmit={onSubmit} noValidate className="space-y-5" aria-describedby={state.status === "error" ? "form-status" : undefined}>
-      <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-3 font-mono text-xs tracking-wider">
-        <span className="font-semibold text-signal">{"// BOOK A FREE CALL"}</span>
-        <span className="text-right text-smoke uppercase">Reply {siteConfig.contact.responseTimeShort}</span>
+      <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-3 text-sm">
+        <span className="font-medium text-bone">Book a free call</span>
+        <span className="text-right text-smoke">Reply {siteConfig.contact.responseTimeShort}</span>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">

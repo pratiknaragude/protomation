@@ -12,7 +12,6 @@ export function FinalCta({
 }: FinalCtaProps) {
   return (
     <section aria-labelledby="cta-title" className="relative overflow-hidden py-24 sm:py-36">
-      <div aria-hidden="true" className="ambient top-0 left-1/2 h-[40rem] w-[80rem] -translate-x-1/2 opacity-80" />
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 [background-image:radial-gradient(rgb(232_16_26/0.35)_1px,transparent_1.5px)] [background-size:24px_24px] [mask-image:radial-gradient(60%_50%_at_50%_0%,#000,transparent)]"

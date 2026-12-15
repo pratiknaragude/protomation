@@ -56,7 +56,7 @@ export async function DemoCallCard() {
           <a
             href={demo.tel}
             data-event="demo_call_click"
-            className="mt-5 inline-flex h-12 items-center gap-2.5 rounded-full bg-filament px-6 font-medium text-white shadow-[0_0_0_1px_rgb(232_16_26/0.6),0_10px_40px_-10px_rgb(232_16_26/0.8)]"
+            className="mt-5 inline-flex h-12 items-center gap-2.5 rounded-full bg-filament px-6 font-medium text-white transition-colors hover:bg-filament-deep"
           >
             <Phone aria-hidden="true" className="size-4" /> {demo.display}
           </a>

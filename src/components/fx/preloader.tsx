@@ -54,7 +54,6 @@ export function Preloader() {
       aria-label="Loading"
     >
       <div className="preloader-mark relative">
-        <div className="preloader-glow absolute inset-[-70%] rounded-full bg-[radial-gradient(closest-side,rgb(232_16_26/0.4),transparent)]" />
         {/* Lazy, so it is never fetched where the preloader is skipped (and so never displayed) */}
         <LogoMark height={80} loading="lazy" className="relative h-20 w-auto" />
       </div>

@@ -23,7 +23,6 @@ const company = [
 export function Footer() {
   return (
     <footer className="relative overflow-hidden border-t border-white/[0.07] bg-void pt-20 sm:pt-28">
-      <div className="ambient -bottom-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 opacity-60" />
       <div className="shell relative grid grid-cols-1 gap-14 md:grid-cols-12">
         <div className="min-w-0 md:col-span-5">
           <Logo />

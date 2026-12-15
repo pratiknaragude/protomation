@@ -40,7 +40,6 @@ export function PriceCards() {
                   <ButtonLink
                     href={card.cta.href}
                     variant={featured ? "primary" : "ghost"}
-                    magnetic={false}
                     className="w-full"
                     data-event="cta_book_call"
                   >

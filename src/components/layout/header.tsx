@@ -68,10 +68,6 @@ export function Header() {
                 className="group/nav relative rounded-full px-3 py-2 text-base font-semibold whitespace-nowrap lg:px-4 lg:text-[1.0625rem] text-ash transition-colors duration-300 hover:text-bone aria-[current=page]:text-bone"
               >
                 {item.label}
-                <span
-                  aria-hidden="true"
-                  className="absolute bottom-1 left-1/2 size-1 -translate-x-1/2 scale-0 rounded-full bg-filament transition-transform duration-300 group-hover/nav:scale-100 group-aria-[current=page]/nav:scale-100 group-aria-[current=page]/nav:bg-volt"
-                />
               </Link>
             );
           })}
@@ -124,7 +120,6 @@ export function Header() {
             <ButtonLink
               href={siteConfig.contact.bookingUrl}
               size="lg"
-              magnetic={false}
               className="w-full"
               data-event="cta_book_call"
             >

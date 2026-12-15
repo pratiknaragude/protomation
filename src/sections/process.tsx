@@ -50,7 +50,6 @@ export function Process() {
 
   return (
     <section aria-labelledby="process-title" className="relative overflow-hidden py-24 sm:py-32">
-      <div aria-hidden="true" className="ambient top-1/3 -left-60 h-[30rem] w-[40rem] opacity-40" />
       <div className="shell relative">
         <SectionIntro id="process-title" title={processIntro.title}>
           {processIntro.lead || undefined}
@@ -62,15 +61,14 @@ export function Process() {
         >
           {/* The filament */}
           <li aria-hidden="true" className="absolute top-2 bottom-2 left-[0.6875rem] w-px bg-white/10 lg:top-[0.6875rem] lg:right-0 lg:bottom-auto lg:left-0 lg:h-px lg:w-auto">
-            <span className="absolute inset-0 origin-top scale-y-[var(--p)] bg-gradient-to-b from-filament-deep via-filament to-volt shadow-[0_0_14px_1px_rgb(232_16_26/0.6)] lg:origin-left lg:scale-x-[var(--p)] lg:scale-y-100 lg:bg-gradient-to-r" />
-            <span className="absolute top-[calc(var(--p)*100%)] left-1/2 size-2.5 -translate-1/2 rounded-full bg-volt shadow-[0_0_18px_6px_rgb(255_212_0/0.45)] lg:top-1/2 lg:left-[calc(var(--p)*100%)]" />
+            <span className="absolute inset-0 origin-top scale-y-[var(--p)] bg-filament lg:origin-left lg:scale-x-[var(--p)] lg:scale-y-100" />
           </li>
 
           {processSteps.map((step, i) => (
             <li key={step.title} data-step data-lit="true" className="group/step relative">
               <span
                 aria-hidden="true"
-                className="absolute top-1 -left-10 grid size-6 place-items-center rounded-full border border-white/15 bg-void transition-[border-color,box-shadow] duration-500 group-data-[lit=true]/step:border-filament group-data-[lit=true]/step:shadow-[0_0_20px_2px_rgb(232_16_26/0.45)] lg:-top-14 lg:left-0"
+                className="absolute top-1 -left-10 grid size-6 place-items-center rounded-full border border-white/15 bg-void transition-colors duration-500 group-data-[lit=true]/step:border-filament lg:-top-14 lg:left-0"
               >
                 <span className="size-2 rounded-full bg-white/20 transition-colors duration-500 group-data-[lit=true]/step:bg-filament" />
               </span>

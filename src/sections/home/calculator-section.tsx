@@ -17,9 +17,8 @@ type Props = {
 export function CalculatorSection({ vertical = "clinic", fromUrl = false, title = calculatorIntro.title, lead = calculatorIntro.lead }: Props) {
   return (
     <section id="calculator" aria-labelledby="calculator-title" className="relative scroll-mt-24 overflow-clip py-24 sm:py-32">
-      <div aria-hidden="true" className="ambient top-1/3 -right-60 h-[34rem] w-[48rem] opacity-50" />
       <div className="shell relative">
-        <p className="font-mono text-xs tracking-[0.2em] text-smoke uppercase">{calculatorIntro.eyebrow}</p>
+        <p className="text-sm font-medium text-smoke">{calculatorIntro.eyebrow}</p>
         <SectionIntro id="calculator-title" title={title} className="mt-5">
           {lead}
         </SectionIntro>

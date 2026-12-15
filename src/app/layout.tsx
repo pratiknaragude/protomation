@@ -6,7 +6,6 @@ import { siteConfig } from "@/site.config";
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { SmoothScroll } from "@/components/fx/smooth-scroll";
-import { Cursor } from "@/components/fx/cursor";
 import { Preloader } from "@/components/fx/preloader";
 import { JsonLd } from "@/components/json-ld";
 import { EventTracker } from "@/components/event-tracker";
@@ -181,7 +180,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <Header />
           <main id="main">{children}</main>
           <Footer />
-          <Cursor />
           <EventTracker />
           <div aria-hidden="true" className="grain" />
           <JsonLd data={organizationJsonLd} />

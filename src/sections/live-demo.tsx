@@ -9,7 +9,6 @@ export function LiveDemo({ id = "demo" }: { id?: string }) {
   const mode = currentDemoMode().kind;
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="relative scroll-mt-24 overflow-hidden py-24 sm:py-36">
-      <div aria-hidden="true" className="ambient top-1/4 right-[-10%] h-[36rem] w-[44rem] opacity-60" />
       <div className="shell relative grid items-center gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-5">
           <RevealText id={`${id}-title`} className="font-display text-display font-semibold text-bone">

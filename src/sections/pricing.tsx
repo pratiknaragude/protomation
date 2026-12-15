@@ -7,7 +7,6 @@ import { pricingTeaser } from "@/content/pricing";
 export function Pricing() {
   return (
     <section aria-labelledby="pricing-title" className="relative overflow-hidden py-24 sm:py-32">
-      <div aria-hidden="true" className="ambient top-1/2 left-1/2 h-[34rem] w-[60rem] -translate-1/2 opacity-50" />
       <div className="shell relative">
         <SectionIntro id="pricing-title" title={pricingIntro.title}>
           {pricingIntro.line}

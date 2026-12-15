@@ -58,9 +58,6 @@
   --radius-panel: 1.25rem;
   --radius-field: 0.875rem;
 
-  --shadow-glow: 0 0 0 1px rgb(232 16 26 / 0.35), 0 18px 60px -20px rgb(232 16 26 / 0.45);
-  --shadow-glow-soft: 0 24px 80px -40px rgb(232 16 26 / 0.35);
-
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 
@@ -169,9 +166,6 @@ html:not(.js) [data-preloader] {
 .preloader-mark {
   animation: preloader-pop 0.5s var(--ease-out-expo) both;
 }
-.preloader-glow {
-  animation: preloader-glow 0.6s ease-out 0.12s both;
-}
 @keyframes preloader-lift {
   from {
     clip-path: inset(0 0 0 0);
@@ -186,18 +180,6 @@ html:not(.js) [data-preloader] {
     opacity: 0;
     transform: scale(0.82);
     filter: brightness(0.35);
-  }
-}
-@keyframes preloader-glow {
-  0% {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-  60% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.75;
   }
 }
 
@@ -226,9 +208,6 @@ html.quick-intro {
   .hero-intro [data-fade] {
     animation: hero-fade 1s var(--ease-out-expo) calc(var(--intro) + 0.45s + var(--i, 0) * 0.08s) both;
   }
-  .hero-intro [data-ignite] {
-    animation: hero-ignite 0.9s linear calc(var(--intro) + 0.6s) both;
-  }
 }
 @keyframes hero-rise {
   from {
@@ -241,28 +220,6 @@ html.quick-intro {
     transform: translate3d(0, 28px, 0);
   }
 }
-/* The heated word warms up with a couple of flickers */
-@keyframes hero-ignite {
-  0% {
-    opacity: 0;
-  }
-  8% {
-    opacity: 0.55;
-  }
-  15% {
-    opacity: 0.1;
-  }
-  23% {
-    opacity: 0.85;
-  }
-  29% {
-    opacity: 0.3;
-  }
-  100% {
-    opacity: 1;
-  }
-}
-
 @keyframes chat-in {
   from {
     opacity: 0;
@@ -392,62 +349,12 @@ html.quick-intro {
   }
 }
 
-/* Custom cursor: hide the native one only where ours is running */
-html.has-cursor,
-html.has-cursor * {
-  cursor: none !important;
-}
-html.has-cursor input,
-html.has-cursor textarea,
-html.has-cursor [contenteditable="true"] {
-  cursor: text !important;
-}
-html.has-cursor select {
-  cursor: pointer !important;
-}
-/*
- * A modal <dialog> is drawn in the browser's top layer, above our cursor overlay, so inside
- * it the custom dot is hidden. Give the dialog the normal cursors back.
- */
-html.has-cursor dialog,
-html.has-cursor dialog * {
-  cursor: auto !important;
-}
-html.has-cursor dialog a,
-html.has-cursor dialog button,
-html.has-cursor dialog label,
-html.has-cursor dialog select,
-html.has-cursor dialog summary {
-  cursor: pointer !important;
-}
-html.has-cursor dialog input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
-html.has-cursor dialog textarea {
-  cursor: text !important;
-}
-/* While the liquid button holds the cursor, the slime is the ring: keep only a white dot inside it */
-html[data-goo] [data-cursor-ring] {
-  opacity: 0 !important;
-}
-html[data-goo] [data-cursor-dot] {
-  background: #fff;
-  box-shadow: 0 0 10px 2px rgb(255 255 255 / 0.6);
-}
-
 @layer components {
   .shell {
     width: 100%;
     max-width: 92rem;
     margin-inline: auto;
     padding-inline: clamp(1.25rem, 4vw, 3.5rem);
-  }
-
-  /* A heated word: yellow-white core, red bloom. Used once, in the hero. */
-  .filament-text {
-    color: var(--color-volt);
-    text-shadow:
-      0 0 0.04em rgb(255 244 200 / 0.9),
-      0 0 0.18em rgb(255 212 0 / 0.55),
-      0 0 0.45em rgb(232 16 26 / 0.7);
   }
 
   .hairline {
@@ -550,14 +457,6 @@ html[data-goo] [data-cursor-dot] {
     outline-offset: 4px;
   }
 
-  /* Ambient red light pooled behind sections */
-  .ambient {
-    pointer-events: none;
-    position: absolute;
-    border-radius: 999px;
-    background: radial-gradient(closest-side, rgb(232 16 26 / 0.22), rgb(232 16 26 / 0) 70%);
-    filter: blur(20px);
-  }
 }
 
 /*

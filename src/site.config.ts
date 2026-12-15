@@ -23,7 +23,7 @@ export const siteConfig = {
    * The hero headline, split as it is set on the page. The share card draws the same
    * words, so the two cannot drift apart.
    *
-   * `hot` is the word that carries the filament glow, and it ends the SECOND line.
+   * `hot` is the emphasized word at the end of the SECOND line.
    * Both renderers follow that rule; change it in one and change it in the other.
    */
   headline: {

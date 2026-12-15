@@ -2,7 +2,7 @@
 
 /**
  * GSAP is loaded on demand: nothing above the fold waits for it, and on phones the
- * desktop-only effects (cursor, magnetic buttons, smooth scroll) never load it at all.
+ * desktop-only effects (smooth scroll and section transitions) never load it at all.
  * Effects call loadGsap() after their own checks and bail out if they unmounted meanwhile.
  */
 export type GsapModule = typeof import("./gsap-core");

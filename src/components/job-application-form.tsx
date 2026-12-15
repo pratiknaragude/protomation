@@ -7,7 +7,7 @@ import { field } from "@/components/ui/field";
 import { APPLICATION_CONSENT_TEXT, degreeOptions } from "@/lib/job-application";
 import { siteConfig } from "@/site.config";
 
-const label = "mb-2 block text-xs font-semibold uppercase tracking-widest text-smoke";
+const label = "mb-2 block text-sm font-medium text-smoke";
 const chevron =
   "appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%23999%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22m4 6 4 4 4-4%22/></svg>')] bg-[position:right_1rem_center] bg-no-repeat pr-12";
 
@@ -48,7 +48,7 @@ export function JobApplicationForm() {
       const result = (await response.json()) as { success?: boolean; error?: string };
       if (!response.ok || !result.success) throw new Error(result.error || "We couldn’t send your application.");
       setSent(true);
-      setMessage("Thanks for applying. We’ll review your details and email you if there’s a fit for an upcoming project.");
+      setMessage("Thanks for applying. We’ll review your details and email you if your experience fits an upcoming project.");
       formRef.current?.reset();
     } catch (cause) {
       setError(true);
@@ -62,8 +62,7 @@ export function JobApplicationForm() {
   if (sent) {
     return (
       <div role="status" className="rounded-panel border border-white/[0.08] bg-white/[0.02] p-8 sm:p-10">
-        <span aria-hidden="true" className="block size-3 rounded-full bg-volt shadow-[0_0_24px_6px_rgb(255_212_0/0.35)]" />
-        <p className="mt-6 font-display text-title font-semibold text-bone">Application received</p>
+        <p className="font-display text-title font-semibold text-bone">Application received</p>
         <p className="mt-3 text-ash">{message}</p>
       </div>
     );

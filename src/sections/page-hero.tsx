@@ -21,7 +21,7 @@ export function PageHero({ title, eyebrow, children }: PageHeroProps) {
         {/* Not a RevealText: this headline is the page's largest paint, so it shows from the first frame */}
         <div className="lg:col-span-8">
         {eyebrow && (
-          <p className="page-intro mb-5 font-mono text-xs tracking-[0.2em] text-smoke uppercase">{eyebrow}</p>
+          <p className="page-intro mb-5 text-sm font-medium text-smoke">{eyebrow}</p>
         )}
         <h1
           id="page-title"

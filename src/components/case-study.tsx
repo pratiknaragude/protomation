@@ -34,7 +34,7 @@ export function CaseStudy({ study }: { study: CaseStudyData }) {
       <ul className="mt-8 grid gap-4 border-t border-white/[0.08] pt-6 sm:grid-cols-3">
         {study.results.map((r) => (
           <li key={r.at}>
-            <p className="font-mono text-xs tracking-[0.2em] text-smoke uppercase">{r.at}</p>
+            <p className="text-sm font-medium text-smoke">{r.at}</p>
             <p className="mt-2 text-bone">{r.text}</p>
           </li>
         ))}

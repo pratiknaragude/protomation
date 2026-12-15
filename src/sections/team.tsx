@@ -6,7 +6,7 @@ import { blurFor } from "@/lib/image-blur";
 function MemberCard({ member, index }: { member: TeamMember; index: number }) {
   return (
     <TiltCard max={4}>
-      <article className="service-card group/card relative flex h-full flex-col overflow-hidden rounded-card border border-white/[0.07] bg-[linear-gradient(180deg,rgb(255_255_255/0.035),rgb(255_255_255/0.01))] transition-[border-color,box-shadow] duration-500 hover:border-transparent hover:shadow-[var(--shadow-glow-soft)]">
+      <article className="service-card group/card relative flex h-full flex-col overflow-hidden rounded-card border border-white/[0.07] bg-[linear-gradient(180deg,rgb(255_255_255/0.035),rgb(255_255_255/0.01))] transition-colors duration-300 hover:border-white/20">
         {/* Heat under the pointer */}
         <div
           aria-hidden="true"
@@ -59,7 +59,6 @@ function MemberCard({ member, index }: { member: TeamMember; index: number }) {
 export function Team() {
   return (
     <section aria-label="Team members" className="relative overflow-hidden pb-24 sm:pb-32">
-      <div aria-hidden="true" className="ambient top-1/4 left-1/2 h-[36rem] w-[64rem] -translate-x-1/2 opacity-50" />
       <div className="shell relative grid gap-4 md:grid-cols-2 lg:gap-6">
         {team.map((member, i) => (
           <MemberCard key={member.name} member={member} index={i} />

@@ -75,16 +75,15 @@ export function ChatDemo() {
   const remaining = last?.from === "bot" && last.chips?.length ? last.chips : suggestions.filter((s) => !asked.includes(s));
 
   return (
-    <div className="relative flex h-[34rem] flex-col overflow-hidden rounded-panel border border-white/[0.09] bg-carbon shadow-[0_40px_120px_-40px_rgb(232_16_26/0.45)] sm:h-[36rem]">
+    <div className="relative flex h-[34rem] flex-col overflow-hidden rounded-panel border border-white/[0.09] bg-carbon sm:h-[36rem]">
       <div className="flex items-center gap-3 border-b border-white/[0.07] px-5 py-4">
         <span className="grid size-10 place-items-center rounded-full bg-void ring-1 ring-white/10">
           <LogoMark height={20} className="h-5 w-auto" />
         </span>
         <div className="min-w-0">
           <p className="font-medium text-bone">Protomation Demo Clinic</p>
-          <p className="flex items-center gap-1.5 text-[0.8125rem] text-ash">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-volt shadow-[0_0_8px_rgb(255_212_0/0.8)]" />
-            Demo — fictional clinic
+          <p className="text-sm text-ash">
+            Fictional clinic · Demo conversation
           </p>
         </div>
       </div>
@@ -107,11 +106,10 @@ export function ChatDemo() {
               }`}
             >
               {m.text}
-              {m.streaming && <span aria-hidden="true" className="ml-0.5 inline-block h-4 w-1.5 translate-y-0.5 animate-pulse bg-volt" />}
               {m.cta && (
                 <Link
                   href={m.cta.href}
-                  className="mt-3 flex w-fit items-center gap-2 rounded-full bg-filament px-4 py-2 text-sm font-medium text-white transition-shadow hover:shadow-[0_0_0_1px_var(--color-volt),0_0_24px_rgb(232_16_26/0.6)]"
+                  className="mt-3 flex w-fit items-center gap-2 rounded-full bg-filament px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-filament-deep"
                 >
                   {m.cta.label}
                 </Link>
@@ -167,7 +165,7 @@ export function ChatDemo() {
           type="submit"
           disabled={busy || !draft.trim()}
           aria-label="Send message"
-          className="grid size-12 shrink-0 place-items-center rounded-full bg-filament text-white transition-[opacity,box-shadow] hover:shadow-[0_0_24px_rgb(232_16_26/0.6)] disabled:opacity-40"
+          className="grid size-12 shrink-0 place-items-center rounded-full bg-filament text-white transition-colors hover:bg-filament-deep disabled:opacity-40"
         >
           <ArrowUp className="size-5" strokeWidth={2.25} />
         </button>

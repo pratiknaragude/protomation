@@ -82,10 +82,10 @@ export default async function OpengraphImage() {
           }}
         >
           <span>{siteConfig.headline.lines[0]}</span>
-          {/* The glowing word ends the second line, exactly as it does in the hero */}
+          {/* Keep the emphasized word at the end of the second line, as in the hero. */}
           <span style={{ display: "flex" }}>
             {siteConfig.headline.lines[1]}&nbsp;
-            <span style={{ color: "#ffd400", textShadow: "0 0 30px rgba(232,16,26,0.9)" }}>
+            <span style={{ color: "#e8101a" }}>
               {siteConfig.headline.hot}
             </span>
           </span>

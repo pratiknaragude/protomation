@@ -136,7 +136,6 @@ export function MissedEnquiryCalculator({ vertical, initialPreset }: Props) {
                   value={Math.min(value, field.max)}
                   aria-label={`${field.label} slider`}
                   aria-valuetext={field.unit === "₹" ? money(value) : `${num.format(value)}${field.unit === "%" ? "%" : ""}`}
-                  data-cursor
                   onChange={(e) => set(field.key, Number(e.target.value))}
                   className="range mt-3"
                   style={{ "--fill": `${fill.toFixed(2)}%` } as CSSProperties}
@@ -150,10 +149,10 @@ export function MissedEnquiryCalculator({ vertical, initialPreset }: Props) {
       <div className="lg:col-span-5">
         <div
           aria-live="polite"
-          className="rounded-card bg-[linear-gradient(180deg,rgb(232_16_26/0.16),rgb(232_16_26/0.03)_55%)] p-7 shadow-[var(--shadow-glow)] sm:p-9 lg:sticky lg:top-28"
+          className="rounded-card border border-white/[0.08] bg-white/[0.02] p-7 sm:p-9 lg:sticky lg:top-28"
         >
           <p className="text-sm font-medium text-smoke">{copy.riskLabel}</p>
-          <p className="mt-4 font-display text-[clamp(3rem,2.4rem+3vw,5rem)] leading-[0.95] font-semibold tracking-[-0.025em] text-volt tabular-nums [text-shadow:0_0_40px_rgb(255_212_0/0.25)]">
+          <p className="mt-4 font-display text-[clamp(3rem,2.4rem+3vw,5rem)] leading-[0.95] font-semibold tracking-[-0.025em] text-volt tabular-nums">
             {money(result.revenueAtRisk)}
           </p>
           <dl className="mt-8 grid gap-6 border-t border-white/[0.08] pt-8 sm:grid-cols-2 lg:grid-cols-1">

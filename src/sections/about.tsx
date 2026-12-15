@@ -74,7 +74,7 @@ export function About() {
     <section aria-labelledby="about-title" className="relative overflow-hidden py-24 sm:py-32">
       <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-7">
-          <h2 id="about-title" className="font-mono text-xs font-normal tracking-[0.2em] text-smoke uppercase">
+          <h2 id="about-title" className="text-sm font-medium text-smoke">
             {founderNote.eyebrow}
           </h2>
           <div className="mt-6">

@@ -13,7 +13,7 @@ export function SampleReport() {
       <div className="relative p-7 sm:p-9">
         <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-white/[0.08] pb-5">
           <p className="font-display text-title font-semibold text-bone">{sampleReport.clinic}</p>
-          <p className="font-mono text-xs tracking-[0.2em] text-smoke uppercase">{sampleReport.month}</p>
+          <p className="text-sm font-medium text-smoke">{sampleReport.month}</p>
         </div>
         <dl className="mt-2 divide-y divide-white/[0.06]">
           {sampleReport.rows.map((row) => (
