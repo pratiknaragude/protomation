@@ -1,0 +1,24 @@
+{
+  "framework": "vite",
+  "rewrites": [
+    {
+      "source": "/fertility/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/dental/:path*",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}
