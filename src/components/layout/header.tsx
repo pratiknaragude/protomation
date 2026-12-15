@@ -54,7 +54,7 @@ export function Header() {
       />
       <div className="shell relative flex h-18 items-center justify-between gap-6 sm:h-20">
         <Link href="/" aria-label={`${siteConfig.name} home`} className="relative z-10 rounded-md">
-          <Logo />
+          <Logo size="large" />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 md:flex">

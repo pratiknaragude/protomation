@@ -18,11 +18,11 @@ export function LogoMark({
   return <Image src={mark} alt={alt} width={width} height={height} loading={loading} className={className} />;
 }
 
-export function Logo({ className }: { className?: string }) {
+export function Logo({ className, size = "default" }: { className?: string; size?: "default" | "large" }) {
   return (
     <span className={`inline-flex items-center gap-2.5 ${className ?? ""}`}>
-      <LogoMark className="h-9 w-auto" />
-      <span className="font-display text-[1.3rem] leading-none font-semibold tracking-[-0.01em] text-bone">
+      <LogoMark className={size === "large" ? "h-[clamp(3rem,4vw,4.5rem)] w-auto" : "h-9 w-auto"} />
+      <span className={`font-display ${size === "large" ? "text-[clamp(1.5rem,2.3vw,2.6rem)]" : "text-[1.3rem]"} leading-none font-semibold tracking-[-0.01em] text-bone`}>
         {siteConfig.shortName}
         <span className="text-signal">{siteConfig.nameSuffix}</span>
       </span>
