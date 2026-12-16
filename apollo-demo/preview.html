@@ -1,0 +1,887 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap');
+
+:root {
+  color-scheme: light;
+  --paper: #f5f2e9;
+  --ink: #172d24;
+  --muted: #545e55;
+  --line: #d8dace;
+  --brand: #254c3d;
+  --stage: #101e18;
+  --stage-text: #eef5e9;
+  --display: "Instrument Serif", Georgia, serif;
+  font-family: "DM Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 280px; }
+body[data-brand="dental"] {
+  --paper: #eef3f6;
+  --ink: #0d253a;
+  --muted: #465a68;
+  --line: #cedae0;
+  --brand: #174a70;
+  --stage: #101f35;
+  --stage-text: #e8f2ff;
+  --display: "DM Sans", system-ui, sans-serif;
+}
+a { color: inherit; text-underline-offset: .24em; }
+a:hover { text-decoration-thickness: 2px; }
+button, select, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
+  outline: 3px solid #a1653e;
+  outline-offset: 4px;
+}
+a, button, input, select, summary { touch-action: manipulation; }
+img { display: block; width: 100%; height: auto; }
+h1, h2, h3, p { margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 400; line-height: 1.02; }
+h1 { font-size: clamp(3rem, 6.5vw, 7.2rem); letter-spacing: -.035em; }
+h2 { font-size: clamp(2.4rem, 4vw, 4.25rem); letter-spacing: -.02em; }
+h3 { font-size: clamp(1.15rem, 2vw, 1.55rem); font-weight: 500; line-height: 1.25; }
+p { line-height: 1.65; }
+[hidden] { display: none !important; }
+.wrap { width: min(1300px, calc(100% - clamp(36px, 8vw, 136px))); margin-inline: auto; }
+.section { padding-block: clamp(52px, 8vw, 120px); }
+.muted { color: var(--muted); }
+.button {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 1.2rem;
+  border: 1px solid var(--brand); background: var(--brand); color: white;
+  padding: .8rem 1.05rem; min-height: 46px; border-radius: 3px;
+  font-weight: 600; font-size: .9rem;
+}
+.button:hover { background: var(--ink); }
+.call { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.actions { display:flex; align-items:center; gap: 1.4rem; flex-wrap: wrap; margin-top: 2rem; }
+.skip { position: fixed; top: 10px; left: 10px; z-index: 30; padding: 12px; background: white; transform: translateY(-150%); }
+.skip:focus { transform: none; }
+.concept { font-size: .75rem; background: var(--stage); color: var(--stage-text); }
+.concept .wrap, .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 1.4rem; }
+.concept .wrap { min-height: 33px; }
+.concept a, .brand, nav a, .showcase-head a, .section-head a, .treatment, .showcase-card, h3 a { text-decoration: none; }
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--paper); border-bottom: 1px solid var(--line); }
+.header-row, .desktop-actions, nav { display: flex; align-items: center; gap: clamp(14px, 2vw, 30px); }
+.header-row { justify-content: space-between; min-height: 73px; }
+.brand { font-size: clamp(1.15rem, 2vw, 1.55rem); letter-spacing: -.04em; font-weight: 700; white-space: nowrap; }
+nav { font-size: .86rem; }
+.desktop-actions { font-size: .9rem; }
+.hero { border-bottom: 1px solid var(--line); }
+.hero-inner {
+  min-height: min(760px, 77svh); display: grid; grid-template-columns: 1.1fr .9fr;
+  align-items: center; gap: clamp(35px, 6vw, 96px); padding-block: clamp(38px, 6vw, 90px);
+}
+.hero h1 { max-width: 11ch; }
+.hero p { margin-top: 1.4rem; max-width: 360px; color: var(--muted); font-size: 1.06rem; }
+.hero-photo { height: min(530px, 57svh); object-fit: cover; object-position: 50% 45%; background: #d8ded0; }
+[data-brand="dental"] .hero-photo { object-position: 65% center; }
+[data-brand="dental"] .hero h1 { font-size: clamp(2.85rem, 5.6vw, 6.05rem); letter-spacing: -.07em; }
+.section-head { display:flex; align-items:baseline; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
+.section-head a { font-size: .92rem; }
+.treatment-list { border-top: 1px solid var(--line); }
+.treatment { display: grid; grid-template-columns: 1fr 1.4fr auto; align-items: baseline; gap: 24px; padding-block: 22px; border-bottom: 1px solid var(--line); }
+.treatment p { color: var(--muted); max-width: 56ch; font-size: .95rem; }
+.treatment:hover h3 { text-decoration: underline; text-underline-offset: .2em; }
+.model-section {
+  color: var(--stage-text); background: radial-gradient(ellipse at 35% 42%, #263d32, transparent 65%), var(--stage);
+}
+[data-brand="dental"] .model-section { background: radial-gradient(ellipse at 40% 42%, #233e60, transparent 58%), var(--stage); }
+.model-grid { display: grid; grid-template-columns: 1.25fr 1fr; column-gap: clamp(25px,6vw,105px); }
+.model-sticky { position: sticky; top: clamp(82px,10vh,115px); align-self: start; padding-block: 1rem 2rem; }
+.model { position: relative; height: min(69vh,610px); margin: 0; overflow: hidden; display: flex; align-items: end; }
+.canvas-host { position: absolute; inset: 0 0 38px; }
+.canvas-host canvas { display: block; }
+.model figcaption { z-index: 1; margin: 0 0 10px; color: #d6e3df; font-size: .78rem; }
+.fallback-art { position: absolute; inset: 21% 17% 24%; border-radius: 50%; border: 1px solid #b7d5a4; background: radial-gradient(circle at 36% 28%, #f4ffda, #849e76 54%, #2f4c39 90%); box-shadow: 0 0 55px #9aba8c33; }
+[data-brand="dental"] .fallback-art { border-color: #aecde7; border-radius: 28% 28% 47% 47%; background: radial-gradient(circle at 38% 28%, #fbffff, #8daec8 66%, #415d79); inset-inline: 29%; }
+.has-canvas .fallback-art { display: none; }
+.motion { background: transparent; color: inherit; border: 0; text-decoration: underline; text-underline-offset: .3em; min-height: 42px; padding: 0; }
+.model-step { min-height: min(66vh,565px); display: grid; align-content: center; gap: 1.3rem; padding-block: 2rem; }
+.model-step p { max-width: 34ch; color: #d9e5e7; }
+.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(16px,3.5vw,48px); }
+.doctor, .centre { min-width: 0; border-top: 1px solid var(--line); padding-top: 1.2rem; }
+.doctor:has(.portrait) { padding-top: 0; }
+.portrait { aspect-ratio: 4/3; background: #e1e7de; overflow: hidden; }
+.portrait img { height: 100%; object-fit: contain; }
+.doctor-body { padding-block: 1rem; }
+.doctor p, .centre p { font-size: .88rem; margin-block: .45rem; }
+.doctor .button, .centre .button { margin-top: .8rem; }
+[data-reveal].revealed, .doctor.revealed, .centre.revealed { animation: reveal .65s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes reveal { from { opacity: .55; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.faq { display: grid; grid-template-columns: minmax(220px,1fr) 1.35fr; gap: 2rem; }
+details { border-bottom: 1px solid var(--line); }
+details:first-child { border-top: 1px solid var(--line); }
+summary { cursor: pointer; padding: 1.1rem 0; }
+details p { padding: 0 1rem 1rem 0; color: var(--muted); }
+footer { padding-block: 3rem; border-top: 1px solid var(--line); }
+footer p { color: var(--muted); font-size: .88rem; margin-top: .4rem; }
+.footer-row a { display: inline-block; margin: .45rem; font-size: .88rem; }
+.mobile-actions { display: none; }
+.directory h1, .detail h1, main>.section h1 { margin-bottom: 2rem; }
+.filters { display: flex; gap: 1rem; flex-wrap: wrap; margin: 0 0 1rem; }
+.filters label:first-child { flex: 1 1 300px; }
+#result-count { margin-bottom: 1.4rem; }
+label { display: grid; gap: .3rem; font-size: .88rem; }
+input, select { border: 1px solid var(--line); min-height: 45px; width: 100%; border-radius: 3px; padding: .58rem; background: white; color: var(--ink); }
+.filters label { min-width: 140px; }
+.back { display: inline-block; margin-bottom: 1.7rem; }
+.detail-layout { display:grid; grid-template-columns: 1.35fr .65fr; gap: 3rem; margin-bottom: 3rem; }
+.detail-layout p { margin-bottom: .75rem; max-width: 620px; }
+.detail h2 { margin-bottom: 1.2rem; }
+.showcase-head { display: flex; justify-content: space-between; align-items: center; min-height: 74px; border-bottom: 1px solid var(--line); gap: 1rem; }
+.showcase-head a { font-size: 1.35rem; font-weight: 700; }
+.showcase-head span { color: var(--muted); font-size: .86rem; }
+.showcase-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.showcase-card img { aspect-ratio: 1.55; object-fit: cover; object-position: center 45%; }
+.showcase-card div { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--line); gap: 1rem; padding-block: 1rem; }
+.showcase-note { margin-top: 2rem; }
+dialog {
+  border: 1px solid var(--line); padding: 0; width: min(560px, calc(100% - 30px));
+  max-height: 92dvh; color: var(--ink); background: var(--paper); border-radius: 5px;
+}
+dialog::backdrop { background: #091915ce; }
+.dialog-content { padding: clamp(24px,4vw,40px); position: relative; }
+.dialog-content h2 { font-size: clamp(1.9rem,5vw,3rem); padding-right: 1.2rem; margin-block: .55rem 1.25rem; }
+.dialog-content form { display: grid; gap: 1rem; }
+.visit-summary { margin-bottom: 1rem; color: var(--muted); }
+.close { position: absolute; top: .6rem; right: .7rem; width: 44px; height: 44px; background: transparent; border: 0; font-size: 1.7rem; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1rem; }
+.plain { background: transparent; border: 0; text-decoration: underline; text-underline-offset: .25em; min-height: 44px; justify-self: start; }
+.checkbox { display: flex; align-items: flex-start; gap: .7rem; }
+.checkbox input { width: 18px; min-height: 18px; margin-top: 3px; }
+
+@media(max-width: 950px) {
+  .desktop-actions .call { display:none; }
+}
+@media(max-width: 710px) {
+  .header-row { flex-wrap: wrap; padding-block: .65rem .4rem; gap: .5rem; }
+  .desktop-actions { display:none; }
+  nav { width:100%; justify-content:space-between; gap:.5rem; }
+  nav a { padding-block:.44rem; }
+  .hero-inner, .model-grid, .faq, .detail-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hero-photo { height: min(340px,55vw); }
+  .hero-inner { min-height: 0; }
+  .grid { grid-template-columns: 1fr 1fr; }
+  .treatment { grid-template-columns: 1fr auto; gap: 7px 14px; }
+  .treatment p { grid-row: 2; }
+  .treatment>span { grid-row: 1; grid-column: 2; }
+  .model-sticky { top: 90px; background: var(--stage); z-index: 2; padding-block: .4rem 0; }
+  .model { height: min(36svh,290px); }
+  .model figcaption { font-size: .68rem; }
+  .model-step { min-height: 43svh; align-content: start; }
+  .footer-row { flex-wrap: wrap; }
+  footer { padding-bottom: 6rem; }
+  .mobile-actions { display: flex; position: fixed; z-index: 11; bottom: 0; left: 0; right: 0; justify-content: space-between; align-items: center; gap: .6rem; padding: .55rem 1.1rem calc(.55rem + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--line); }
+  h1 { max-width: 12ch; }
+}
+@media(max-width: 420px) {
+  .grid, .showcase-grid { grid-template-columns: 1fr; }
+  nav { font-size: .78rem; }
+  .hero .actions { gap: .85rem; }
+  .concept { font-size: .65rem; }
+}
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+  </style>
+  <title>Apollo Care · Website concepts</title>
+</head>
+<body>
+  <div id="app"></div>
+  <script type="module">
+const brands = {
+  "fertility": {
+    "name": "Apollo Fertility",
+    "phone": "1860 500 8484",
+    "tel": "18605008484",
+    "source": "https://www.apollofertility.com",
+    "hero": "Fertility care starts with a conversation.",
+    "intro": "Meet a specialist to discuss testing, treatment or fertility preservation.",
+    "photo": "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1100&q=82",
+    "figure": "Illustration of a cell and its surrounding layers",
+    "scenes": [
+      [
+        "Start with an assessment",
+        "Your first visit is a chance to ask questions and review any previous results."
+      ],
+      [
+        "Explore your options",
+        "Your specialist can explain when IUI, IVF or another approach might be appropriate."
+      ],
+      [
+        "Plan ahead",
+        "Ask about egg freezing, storage and what it may mean for your plans."
+      ]
+    ],
+    "centres": [
+      [
+        "anna-nagar",
+        "Anna Nagar",
+        "Chennai",
+        "75, 6th Avenue, Old No. 7, S Block, Anna Nagar, Chennai 600040",
+        "Mon–Sun, 8 am–8 pm",
+        "https://www.apollofertility.com/chennai/anna-nagar/our-hospitals/best-ivf-centre-in-anna-nagar-chennai"
+      ],
+      [
+        "karapakkam",
+        "Karapakkam",
+        "Chennai",
+        "2/319, OMR Service Road, near Aravind Theatre, Karapakkam, Chennai 600097",
+        "Confirm consultation hours with the centre",
+        "https://www.apollofertility.com/chennai/karapakkam/our-hospitals/best-ivf-centre-in-karapakkam-chennai"
+      ],
+      [
+        "kondapur",
+        "Kondapur",
+        "Hyderabad",
+        "Gramakautam, Plot No. 1 and 6, Kothaguda Village, 2-34/2 Gachibowli–Miyapur Road, Kondapur 500032",
+        "Mon–Sun, 8 am–9 pm",
+        "https://www.apollofertility.com/hyderabad/kondapur/our-hospitals/best-ivf-centre-in-kondapur-hyderabad"
+      ]
+    ],
+    "doctors": [
+      [
+        "brinda-kalro",
+        "Dr. Brinda Narain Kalro",
+        "Infertility and reproductive medicine",
+        "MBBS, MRCOG, FRCOG",
+        "30 years",
+        "anna-nagar",
+        "1765537348Dr.Brinda.webp",
+        "chennai/anna-nagar/doctors/dr-brinda-narain-kalro"
+      ],
+      [
+        "uma-maheshwari",
+        "Dr. (Major) Uma Maheshwari. M",
+        "Infertility and IVF",
+        "MD (Obstetrics & Gynaecology), DRM",
+        "22 years",
+        "anna-nagar",
+        "1765537491Dr.Uma.webp",
+        "chennai/anna-nagar/doctors/dr-major-uma-maheshwari-m"
+      ],
+      [
+        "janani-iyer",
+        "Dr. Janani Iyer",
+        "Obstetrics and gynaecology",
+        "MBBS, MD, FRCOG (UK), ATSM – Fertility Medicine",
+        "25 years",
+        "karapakkam",
+        "1765537423dr-janani-iyer.webp",
+        "chennai/karapakkam/doctors/dr-janani-iyer"
+      ],
+      [
+        "avani-manam",
+        "Dr. Avani Manam",
+        "Obstetrics, gynaecology and fertility",
+        "MBBS, MS (Obstetrics & Gynaecology)",
+        "18 years",
+        "kondapur",
+        "1791456145Dr-avani.jpg",
+        "hyderabad/kondapur/doctors/dr-avani-manam"
+      ]
+    ],
+    "treatments": [
+      [
+        "assessment",
+        "Fertility assessment",
+        "Discuss your health, previous results and whether you or your partner may benefit from testing.",
+        "https://www.apollofertility.com/patient-corner/resources/fertility-testing"
+      ],
+      [
+        "ivf",
+        "IVF",
+        "Eggs are fertilised in a laboratory. An embryo may then be transferred to the uterus. Your specialist can explain your options and likely outcomes.",
+        "https://www.apollofertility.com/specialty/ivf"
+      ],
+      [
+        "iui",
+        "IUI",
+        "Prepared sperm is placed inside the uterus around ovulation. A specialist can assess whether IUI is suitable for you.",
+        "https://www.apollofertility.com/specialty/iui"
+      ],
+      [
+        "egg-freezing",
+        "Egg freezing",
+        "Eggs can be collected and stored for possible future use. Ask about suitability, storage and the chance of a pregnancy later.",
+        "https://www.apollofertility.com/specialty/oocyte-vitrification"
+      ],
+      [
+        "male-fertility",
+        "Male fertility",
+        "A specialist may review your history and recommend a semen analysis or other tests.",
+        "https://www.apollofertility.com/specialty/apollo-androcare"
+      ],
+      [
+        "icsi",
+        "ICSI",
+        "A single sperm is injected into an egg as part of some IVF treatments.",
+        "https://www.apollofertility.com/specialty/icsi"
+      ]
+    ],
+    "faq": [
+      [
+        "Do I need to choose a treatment first?",
+        "You can start with a fertility consultation and discuss suitable options with your specialist."
+      ],
+      [
+        "Can my partner come with me?",
+        "If you are attending as a couple, both partners can attend where possible. You can also seek advice individually."
+      ],
+      [
+        "What should I bring?",
+        "Bring any previous test results or treatment records, a list of current medicines and any questions you want to ask."
+      ]
+    ]
+  },
+  "dental": {
+    "name": "Apollo Dental",
+    "phone": "1800 102 0288",
+    "tel": "18001020288",
+    "source": "https://apollodental.in",
+    "hero": "Dental care for every stage of life.",
+    "intro": "Find a dentist for a check-up, a toothache or a treatment you’re considering.",
+    "photo": "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1100&q=82",
+    "figure": "Illustration of a molar and its roots",
+    "scenes": [
+      [
+        "Check your teeth and gums",
+        "A dental exam can help identify problems and guide preventive care."
+      ],
+      [
+        "Treat tooth pain",
+        "Your dentist can examine the tooth and explain ways to treat the cause."
+      ],
+      [
+        "Discuss restoration",
+        "Ask which options could restore comfort and function, and what each would cost."
+      ]
+    ],
+    "centres": [
+      [
+        "prabhadevi",
+        "Prabhadevi",
+        "Mumbai",
+        "10, Prithvi Emperor, New Prabhadevi Road, near Prabhadevi Temple, Mumbai 400025",
+        "Mon–Sat, 10 am–7 pm",
+        "https://apollodental.in/mumbai/prabhadevi/our-clinics/apollo-dental-clinic-in-prabhadevi"
+      ],
+      [
+        "ashok-nagar",
+        "Ashok Nagar",
+        "Chennai",
+        "No. 44, 20th Avenue, P. T. Rajan Salai, Ashok Nagar, Chennai 600083",
+        "Mon–Sat, 9 am–9 pm. Sun, 9 am–4 pm",
+        "https://apollodental.in/chennai/ashok-nagar/our-clinics/apollo-dental-clinic-in-ashok-nagar"
+      ],
+      [
+        "jubilee-hills",
+        "Jubilee Hills Spa",
+        "Hyderabad",
+        "Apollo Health City, Cancer Block, ground floor beside pharmacy, Road No. 92, Film Nagar, Hyderabad 500096",
+        "Mon–Sat, 9 am–6 pm",
+        "https://apollodental.in/hyderabad/jubilee-hills-spa/our-clinics/apollo-dental-clinic-in-jubilee-hills-spa"
+      ]
+    ],
+    "doctors": [
+      [
+        "punam-nagori",
+        "Dr. Punam Nagori",
+        "General dentistry",
+        "BDS",
+        "34 years",
+        "prabhadevi",
+        "1757400447dr-punam-nagori.webp",
+        "mumbai/prabhadevi/doctors/dr-punam-nagori"
+      ],
+      [
+        "shafath-ahmed",
+        "Dr. Shafath Ahmed",
+        "Prosthodontics and implantology",
+        "MDS – Prosthodontics",
+        "27+ years",
+        "ashok-nagar",
+        "1765168050dr-shafath-ahmed.webp",
+        "chennai/ashok-nagar/doctors/dr-shafath-ahmed"
+      ],
+      [
+        "venkatesh-v",
+        "Dr. Venkatesh V",
+        "Oral and maxillofacial surgery",
+        "BDS, MDS – Oral & Maxillofacial Surgery",
+        "30 years",
+        "jubilee-hills",
+        "",
+        "hyderabad/jubilee-hills-spa/doctors/dr-venkatesh-v"
+      ]
+    ],
+    "treatments": [
+      [
+        "check-up",
+        "Dental check-ups",
+        "A dentist examines your teeth and gums, reviews your concerns and explains preventive care.",
+        "https://apollodental.in/treatment/preventive-dentistry"
+      ],
+      [
+        "root-canal",
+        "Root canal treatment",
+        "A root canal removes damaged or infected pulp from inside a tooth. The dentist cleans, fills and seals the canals to help preserve the tooth.",
+        "https://apollodental.in/treatment/root-canal-treatment-rct"
+      ],
+      [
+        "implants",
+        "Dental implants",
+        "An implant supports a replacement tooth. Your dentist will assess your jaw, gums and medical history before discussing suitability.",
+        "https://apollodental.in/treatment/dental-implants"
+      ],
+      [
+        "aligners",
+        "Braces and clear aligners",
+        "An orthodontic assessment looks at your bite and whether braces or clear aligners could help.",
+        "https://apollodental.in/treatment/dental-braces-aligners"
+      ],
+      [
+        "children",
+        "Children’s dentistry",
+        "A visit can cover tooth development, brushing habits and prevention tailored to your child’s age.",
+        "https://apollodental.in/treatment/kids-dentistry"
+      ],
+      [
+        "crowns",
+        "Crowns and bridges",
+        "A crown covers a damaged tooth. A bridge replaces a missing tooth using support from nearby teeth or implants.",
+        "https://apollodental.in/treatment/dental-crowns"
+      ]
+    ],
+    "faq": [
+      [
+        "What if I’m nervous about the visit?",
+        "Tell your dentist what concerns you. You can ask them to explain each step and agree when to pause."
+      ],
+      [
+        "How do I find out what treatment will cost?",
+        "After your examination, ask for a written estimate including any imaging, materials and follow-up."
+      ],
+      [
+        "What should I bring?",
+        "Bring recent dental X-rays if you have them, a list of medicines and details of allergies or other relevant health conditions."
+      ]
+    ]
+  }
+};
+
+
+function startScene(model, THREE, signal) {
+  const host = model.querySelector('.canvas-host');
+  const section = model.closest('.model-section');
+  const motion = section.querySelector('.motion');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const dental = model.dataset.model === 'dental';
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power'});
+  } catch {
+    model.classList.add('no-webgl');
+    return;
+  }
+  const scene = new THREE.Scene();
+  const group = new THREE.Group();
+  scene.add(group);
+  const camera = new THREE.PerspectiveCamera(35, 1, .1, 30);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.6));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.35;
+  host.append(renderer.domElement);
+
+  const material = (color, roughness, metalness = 0) =>
+    new THREE.MeshPhysicalMaterial({color, roughness, metalness, clearcoat:.55});
+  const object = (geometry, surface) => {
+    const mesh = new THREE.Mesh(geometry, surface);
+    group.add(mesh);
+    return mesh;
+  };
+  const enamel = material(dental?'#e2f3fd':'#d9e7ba', .24);
+  const accent = material(dental?'#99caff':'#a2cf89', .34, .15);
+  if (dental) {
+    const outline = new THREE.Shape();
+    outline.moveTo(0, .95);
+    outline.bezierCurveTo(-.38,1.28,-1.03,1.19,-1.04,.63);
+    outline.bezierCurveTo(-1.05,.2,-.8,-.1,-.68,-.7);
+    outline.bezierCurveTo(-.55,-1.34,-.38,-1.49,-.2,-.92);
+    outline.bezierCurveTo(-.09,-.43,.09,-.43,.2,-.92);
+    outline.bezierCurveTo(.38,-1.49,.55,-1.34,.68,-.7);
+    outline.bezierCurveTo(.8,-.1,1.05,.2,1.04,.63);
+    outline.bezierCurveTo(1.03,1.19,.38,1.28,0,.95);
+    const shape = new THREE.ExtrudeGeometry(outline,{
+      depth:.45, bevelEnabled:true, bevelSegments:10, bevelSize:.16,
+      bevelThickness:.19, curveSegments:30, steps:1
+    });
+    shape.center();
+    shape.computeVertexNormals();
+    object(shape,enamel).rotation.z = -.12;
+    const ring = object(new THREE.TorusGeometry(1.65,.015,10,150),accent);
+    ring.rotation.set(.92,.2,.4);
+  } else {
+    const membrane = object(new THREE.SphereGeometry(1.08,64,40),enamel);
+    membrane.scale.set(1.04,.92,1);
+    const wire = new THREE.MeshBasicMaterial({color:'#bcdeb3',wireframe:true,transparent:true,opacity:.20});
+    object(new THREE.IcosahedronGeometry(1.26,4),wire);
+    for (let index=0;index<3;index++) {
+      const orbit = object(new THREE.TorusGeometry(1.57+index*.09,.026,10,150),accent);
+      orbit.rotation.set(.7+index*.58,.3+index*.9,index*.55);
+    }
+    const satellite = object(new THREE.SphereGeometry(.19,32,20),enamel);
+    satellite.position.set(1.14,.98,.55);
+  }
+  scene.add(new THREE.HemisphereLight(dental?'#bedcff':'#f7ffe3','#344355',2.2));
+  for (const [color,intensity,x,y,z] of [
+    [dental?'#fff8eb':'#ffeec8',4,-3,4,5],
+    [dental?'#7bb6ff':'#a4dfb8',3,4,1,-2]
+  ]) {
+    const light = new THREE.DirectionalLight(color,intensity);
+    light.position.set(x,y,z);
+    scene.add(light);
+  }
+  let stopped = reduced.matches, visible = false, frame = 0;
+  const scrollPosition = () => {
+    const rect = section.getBoundingClientRect();
+    const length = Math.max(1, rect.height - window.innerHeight * .55);
+    return Math.max(0, Math.min(1, (window.innerHeight*.43-rect.top)/length));
+  };
+  function paint() {
+    frame = 0;
+    const progress = stopped ? .25 : scrollPosition();
+    group.rotation.set(-.15 + progress*.25, -.55 + progress*1.88, -.14 + progress*.36);
+    camera.position.set(0,.12,7.65-progress*1.65);
+    renderer.render(scene,camera);
+  }
+  function requestPaint() {
+    if (!frame && visible && !stopped) frame = requestAnimationFrame(paint);
+  }
+  const observer = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible) requestPaint();
+  },{rootMargin:'80px'});
+  observer.observe(section);
+  const resize = new ResizeObserver(() => {
+    const {clientWidth: width, clientHeight: height} = host;
+    if (!width || !height) return;
+    camera.aspect = width/height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width,height);
+    paint();
+  });
+  resize.observe(host);
+  window.addEventListener('scroll',requestPaint,{passive:true,signal});
+  function syncMotion() {
+    motion.textContent = stopped?'Play animation':'Pause animation';
+    motion.setAttribute('aria-pressed',String(stopped));
+    paint();
+  }
+  motion.addEventListener('click',()=>{
+    stopped = !stopped;
+    syncMotion();
+  });
+  reduced.addEventListener('change',event=>{
+    stopped = event.matches;
+    syncMotion();
+  }, {signal});
+  signal.addEventListener('abort', () => {
+    cancelAnimationFrame(frame);
+    observer.disconnect();
+    resize.disconnect();
+    const materials = new Set();
+    scene.traverse(node => {
+      if (node.isMesh) {
+        node.geometry.dispose();
+        materials.add(node.material);
+      }
+    });
+    for (const material of materials) material.dispose();
+    renderer.dispose();
+  }, {once:true});
+  motion.hidden = false;
+  model.classList.add('has-canvas');
+  syncMotion();
+}
+
+
+function renderApp(brands, pathname, signal) {
+  const root = document.querySelector('#app');
+  const route = pathname.split('/').filter(Boolean);
+  const [slug, page, id] = route;
+  const brand = Object.hasOwn(brands, slug) ? brands[slug] : null;
+  const arrow = '<span aria-hidden="true">↗</span>';
+  const safe = value => String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+  const link = (text, href, className = '') => `<a class="${className}" href="${safe(href)}">${safe(text)} ${arrow}</a>`;
+  const booking = (label = 'Request appointment', seed = '') => `<button class="button" data-book="${safe(seed)}">${safe(label)} ${arrow}</button>`;
+  const address = centre => `<p>${safe(centre[3])}</p><p>${safe(centre[4])}</p>`;
+  const centreById = id => brand.centres.find(centre => centre[0] === id);
+  const sectionLink = section => `/${slug}/${section}/`;
+  const cities = brand ? [...new Set(brand.centres.map(centre => centre[2]))] : [];
+  const photoUrl = (b, file) => `${b.source}/backend/web/doctor-images/${encodeURIComponent(file)}`;
+  function portrait(doc) {
+    return doc[6] ? `<div class="portrait"><img loading="lazy" decoding="async" src="${photoUrl(brand, doc[6])}" alt="${safe(doc[1])}"></div>` : '';
+  }
+  function doctorCard(doc) {
+    const centre = centreById(doc[5]);
+    return `<article class="doctor" data-search="${safe([doc[1],doc[2],centre[1],centre[2]].join(' ').toLowerCase())}" data-city="${safe(centre[2])}">
+      ${portrait(doc)}
+      <div class="doctor-body"><p class="muted">${safe(doc[2])}</p>
+      <h3>${link(doc[1],sectionLink('doctors')+doc[0]+'/')}</h3>
+      <p>${safe(doc[3])}</p><p>${safe(doc[4])} of experience · ${safe(centre[1])}, ${safe(centre[2])}</p>
+      ${booking('Request visit', 'doctor:'+doc[0])}</div></article>`;
+  }
+  function centreCard(centre) {
+    return `<article class="centre" data-search="${safe(centre.slice(1,4).join(' ').toLowerCase())}" data-city="${safe(centre[2])}">
+      <p class="muted">${safe(centre[2])}</p><h3>${link(centre[1],sectionLink('centres')+centre[0]+'/')}</h3>
+      ${address(centre)}${booking('Request visit','centre:'+centre[0])}</article>`;
+  }
+  function treatmentRows() {
+    return `<div class="treatment-list">${brand.treatments.map(t => `<a class="treatment" href="${sectionLink('treatments')+t[0]}/">
+      <h3>${safe(t[1])}</h3><p>${safe(t[2])}</p>${arrow}</a>`).join('')}</div>`;
+  }
+  function faq() {
+    return `<section class="wrap section faq" id="before-your-visit">
+      <h2>Before your visit</h2><div>${brand.faq.map(([q,a])=>`<details><summary>${safe(q)}</summary><p>${safe(a)}</p></details>`).join('')}</div>
+    </section>`;
+  }
+  function directory(kind) {
+    const doctors = kind === 'doctors';
+    const label = doctors ? (slug === 'dental' ? 'Dentists' : 'Fertility specialists') : 'Centres';
+    return `<section class="wrap section directory">
+      <h1>${label}</h1>
+      <div class="filters"><label>Search ${label.toLowerCase()}<input id="search" type="search" placeholder="${doctors?'Name or specialty':'Centre or area'}"></label>
+      <label>City<select id="city-filter"><option value="">All cities</option>${cities.map(city=>`<option>${city}</option>`).join('')}</select></label></div>
+      <p id="result-count" role="status"></p>
+      <div class="grid">${(doctors?brand.doctors:brand.centres).map(doctors?doctorCard:centreCard).join('')}</div>
+    </section>`;
+  }
+  function detail(item, kind) {
+    const ct = kind === 'centres', dr = kind === 'doctors';
+    const center = ct ? item : dr ? centreById(item[5]) : null;
+    const body = ct ? `${address(item)}${link('Get directions','https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(brand.name+' '+item[3]))}` :
+      dr ? `<p>${safe(item[2])}</p><p>${safe(item[3])}</p><p>${safe(item[4])} of experience</p>${link(center[1]+', '+center[2],sectionLink('centres')+center[0]+'/')}` :
+      `<p>${safe(item[2])}</p><p>Ask your clinician about suitability, benefits, risks, alternatives and the full cost.</p>`;
+    const source = ct ? item[5] : dr ? brand.source+'/'+item[7] : item[3];
+    return `<section class="wrap section detail">
+      <a class="back" href="${sectionLink(kind)}">← All ${kind}</a>
+      <div class="detail-layout"><div><h1>${safe(item[1])}</h1>${body}
+      <div class="actions">${booking(dr||ct?'Request visit':'Request a consultation', dr?'doctor:'+item[0]:ct?'centre:'+item[0]:'')}${link('Apollo source',source)}</div></div>${dr?portrait(item):''}</div>
+      ${ct?`<h2>Specialists at this centre</h2><div class="grid">${brand.doctors.filter(doc=>doc[5]===item[0]).map(doctorCard).join('')}</div>`:''}
+    </section>`;
+  }
+  function home() {
+    return `<section class="hero">
+      <div class="wrap hero-inner"><div>
+      <h1>${safe(brand.hero)}</h1><p>${safe(brand.intro)}</p>
+      <div class="actions">${booking()}<a class="call" href="tel:${brand.tel}">${brand.phone}</a></div>
+      </div><img class="hero-photo" src="${safe(brand.photo)}" alt="" fetchpriority="high"></div></section>
+      <section class="wrap section" id="treatments"><div class="section-head"><h2>Treatments</h2>${link(slug==='dental'?'Find a dentist':'Find a specialist',sectionLink('doctors'))}</div>${treatmentRows()}</section>
+      <section class="model-section" aria-label="Your care options">
+        <div class="wrap model-grid"><div class="model-sticky">
+          <figure class="model" data-model="${slug}"><div class="fallback-art" aria-hidden="true"></div><div class="canvas-host" aria-hidden="true"></div>
+          <figcaption>${safe(brand.figure)} · Conceptual illustration</figcaption></figure>
+          <button class="motion" type="button" hidden aria-pressed="false">Pause animation</button>
+        </div>
+        <div class="model-steps">${brand.scenes.map(([title,copy])=>`<article class="model-step" data-reveal><h2>${safe(title)}</h2><p>${safe(copy)}</p></article>`).join('')}</div></div>
+      </section>
+      <section class="wrap section" id="doctors"><div class="section-head"><h2>${slug==='dental'?'Dentists':'Fertility specialists'}</h2>${link('Search by name or city',sectionLink('doctors'))}</div><div class="grid">${brand.doctors.slice(0,3).map(doctorCard).join('')}</div></section>
+      <section class="wrap section" id="centres"><div class="section-head"><h2>Centres</h2>${link('Find a centre',sectionLink('centres'))}</div><div class="grid">${brand.centres.map(centreCard).join('')}</div></section>
+      ${faq()}`;
+  }
+  function showcase() {
+    return `<header class="wrap showcase-head"><a href="/">Apollo Care</a><span>Independent redesign concepts</span></header>
+      <main class="wrap section"><h1>Two ways to find Apollo care.</h1><div class="showcase-grid">
+      ${Object.entries(brands).map(([key,b])=>`<a class="showcase-card" href="/${key}/">
+        <img src="${safe(b.photo)}" alt=""><div><h2>${safe(b.name)}</h2>${arrow}</div></a>`).join('')}</div>
+      <p class="muted showcase-note">The appointment forms are for demonstration. Visit the official Apollo website to arrange care.</p></main>`;
+  }
+  function shell(content) {
+    return `<a class="skip" href="#main">Skip to content</a><div class="concept"><div class="wrap">
+      <a href="/">Independent redesign concept</a><a href="/${slug==='dental'?'fertility':'dental'}/">${slug==='dental'?'Apollo Fertility':'Apollo Dental'} ${arrow}</a></div></div>
+      <header class="site-header"><div class="wrap header-row"><a class="brand" href="/${slug}/">${safe(brand.name)}</a>
+        <nav aria-label="Main navigation"><a href="${sectionLink('treatments')}">Treatments</a><a href="${sectionLink('doctors')}">Doctors</a><a href="${sectionLink('centres')}">Centres</a>
+        <a href="/${slug}/#before-your-visit">First visit</a></nav><div class="desktop-actions"><a class="call" href="tel:${brand.tel}">${brand.phone}</a>${booking()}</div></div></header>
+      <main id="main">${content}</main>
+      <footer><div class="wrap footer-row"><div><strong>${safe(brand.name)}</strong><p>Independent demo. For real appointments, contact Apollo.</p></div><div>
+      ${link('Official website',brand.source)} <a class="call" href="tel:${brand.tel}">${brand.phone}</a></div></div></footer>
+      <div class="mobile-actions"><a href="tel:${brand.tel}">Call Apollo</a>${booking()}</div>
+      <dialog id="appointment" aria-labelledby="appointment-title"><div class="dialog-content"></div></dialog>`;
+  }
+  function selectOptions(items, current) {
+    return items.map(([value,label]) => `<option value="${safe(value)}"${value===current?' selected':''}>${safe(label)}</option>`).join('');
+  }
+  function setupBooking() {
+    const dialog = document.querySelector('#appointment');
+    let state, trigger;
+    const close = () => dialog.close();
+    const indiaToday = () => {
+      const calendar = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit'
+      });
+      const values = Object.fromEntries(calendar.formatToParts().map(part => [part.type, part.value]));
+      return [values.year, values.month, values.day].join('-');
+    };
+    function render(focus = true) {
+      const {step, city, centre, doctor, date, time, name, phone, agree} = state;
+      const c = centreById(centre);
+      const clinician = brand.doctors.find(d => d[0] === doctor);
+      let fields = '';
+      if (step === 0) fields = `<label>City<select name="city" required>${selectOptions([['','Choose a city'],...cities.map(c=>[c,c])],city)}</select></label>
+        <label>Centre<select name="centre" required ${city?'':'disabled'}>${selectOptions([['','Choose a centre'],...brand.centres.filter(c=>c[2]===city).map(c=>[c[0],c[1]])],centre)}</select></label>
+        <label>Doctor (optional)<select name="doctor" ${centre?'':'disabled'}>${selectOptions([['','Help me choose'],...brand.doctors.filter(d=>d[5]===centre).map(d=>[d[0],d[1]])],doctor)}</select></label>`;
+      if (step === 1) fields = `<label>Preferred date<input type="date" name="date" min="${indiaToday()}" value="${safe(date)}" required></label>
+        <label>Preferred time<select name="time" required>${selectOptions([['','Choose a time of day'],['Morning','Morning'],['Afternoon','Afternoon'],['Evening','Evening']],time)}</select></label>
+        <p class="muted">These are preferences. A real clinic would confirm availability.</p>`;
+      if (step === 2) fields = `<button class="plain" type="button" data-sample>Use sample details</button>
+        <label>Name<input name="name" value="${safe(name)}" maxlength="70" minlength="2" autocomplete="off" required></label>
+        <label>Indian mobile number<input name="phone" value="${safe(phone)}" maxlength="10" pattern="[6-9][0-9]{9}" inputmode="numeric" type="tel" autocomplete="off" required></label>
+        <label class="checkbox"><input type="checkbox" name="agree" ${agree?'checked':''} required> I understand this demo does not send a request to Apollo.</label>`;
+      const summary = c ? `<p class="visit-summary">${safe(c[1])}, ${safe(c[2])}${clinician?' · '+safe(clinician[1]):''}${step===3?' · '+safe(date)+' · '+safe(time):''}</p>` : '';
+      dialog.querySelector('.dialog-content').innerHTML = `<button type="button" class="close" data-close aria-label="Close appointment form">×</button>
+        <p class="muted">${step<3?'Demo · Step '+(step+1)+' of 3':'Appointment demo'}</p>
+        <h2 id="appointment-title" tabindex="-1">${['Choose a centre','Choose a preferred time','Add sample contact details','Demo request complete'][step]}</h2>
+        ${summary}${step<3?`<form>${fields}<div class="dialog-actions">${step?'<button class="plain" type="button" data-back>Back</button>':''}
+        <button type="submit" class="button">${step===2?'Complete demo request':'Continue'}</button></div></form>`:
+        '<p>No appointment was booked. The form did not send your details.</p><div class="dialog-actions"><button type="button" class="button" data-close>Done</button></div>'}`;
+      if (focus) dialog.querySelector('h2').focus();
+    }
+    root.addEventListener('click', event => {
+      const button = event.target.closest('[data-book]');
+      if (!button) return;
+      trigger = button;
+      const [kind, id] = button.dataset.book.split(':');
+      const doc = kind === 'doctor' ? brand.doctors.find(d => d[0] === id) : null;
+      const c = centreById(doc?.[5] || (kind === 'centre' ? id : ''));
+      state = {step:0, city:c?.[2]||'', centre:c?.[0]||'', doctor:doc?.[0]||'', date:'', time:'', name:'', phone:'', agree:false};
+      dialog.showModal();
+      render();
+    }, {signal});
+    dialog.addEventListener('close', () => {
+      state = undefined;
+      dialog.querySelector('.dialog-content').replaceChildren();
+      trigger?.focus();
+    });
+    dialog.addEventListener('input', event => {
+      const {name, value, checked, type} = event.target;
+      if (name && Object.hasOwn(state, name)) state[name] = type==='checkbox'?checked:value;
+    });
+    dialog.addEventListener('change', event => {
+      const {name, value} = event.target;
+      if (name === 'city' || name === 'centre') {
+        state[name] = value;
+        if (name === 'city') state.centre = '';
+        state.doctor = '';
+        render(false);
+        dialog.querySelector(`[name="${name}"]`).focus();
+      }
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog || event.target.closest('[data-close]')) close();
+      if (event.target.closest('[data-back]')) { state.step--; render(); }
+      if (event.target.closest('[data-sample]')) {
+        state.name = 'Demo Patient';
+        state.phone = '9999999999';
+        dialog.querySelector('[name=name]').value = state.name;
+        dialog.querySelector('[name=phone]').value = state.phone;
+        dialog.querySelector('[name=agree]').focus();
+      }
+    });
+    dialog.addEventListener('submit', event => {
+      event.preventDefault();
+      state.step++;
+      render();
+    });
+  }
+  function setupDirectory() {
+    const search = document.querySelector('#search');
+    if (!search) return;
+    const city = document.querySelector('#city-filter');
+    const entries = [...document.querySelectorAll('[data-search]')];
+    const update = () => {
+      let shown = 0;
+      const term = search.value.trim().toLowerCase();
+      for (const entry of entries) {
+        entry.hidden = !(entry.dataset.search.includes(term) && (!city.value || entry.dataset.city===city.value));
+        if (!entry.hidden) shown++;
+      }
+      document.querySelector('#result-count').textContent = shown ? `${shown} ${shown===1?'result':'results'}` : 'No results. Try a different name or city.';
+    };
+    search.addEventListener('input', update);
+    city.addEventListener('change', update);
+    update();
+  }
+  if (!brand) {
+    root.innerHTML = showcase();
+    return;
+  }
+  document.body.dataset.brand = slug;
+  document.title = `${brand.name} · Website concept`;
+  const supported = ['treatments','doctors','centres'];
+  const details = supported.includes(page) && id ? brand[page].find(item=>item[0]===id) : undefined;
+  const content = !page ? home() : details ? detail(details,page) : page==='treatments'&&!id ?
+    `<section class="wrap section"><h1>Treatments</h1>${treatmentRows()}</section>${faq()}` :
+    (page==='doctors'||page==='centres')&&!id ? directory(page) :
+    `<section class="wrap section"><h1>Page not found</h1>${link('Back to '+brand.name, '/'+slug+'/')}</section>`;
+  root.innerHTML = shell(content);
+  setupBooking();
+  setupDirectory();
+  for (const img of document.querySelectorAll('.portrait img')) img.addEventListener('error',()=>img.closest('.portrait').remove());
+  const motionAllowed = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (motionAllowed && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) {
+        entry.target.classList.add('revealed');
+        observer.unobserve(entry.target);
+      }
+    }, {threshold:0.16});
+    signal.addEventListener('abort', () => observer.disconnect(), {once:true});
+    for (const element of document.querySelectorAll('[data-reveal], .doctor, .centre')) observer.observe(element);
+  }
+  const model = document.querySelector('[data-model]');
+  if (model) import('https://cdn.jsdelivr.net/npm/three@0.182.0/build/three.module.js')
+    .then(THREE => { if (!signal.aborted) startScene(model, THREE, signal); }).catch(()=>{});
+}
+
+
+  let cleanup;
+  let activePath;
+  function update() {
+    const [path, anchor] = (window.location.hash.slice(1) || '/').split('#');
+    if (path !== activePath) {
+      cleanup?.abort();
+      cleanup = new AbortController();
+      activePath = path;
+      delete document.body.dataset.brand;
+      renderApp(brands,path,cleanup.signal);
+      document.title = brands[path.split('/')[1]] ? document.title : 'Apollo Care · Website concepts';
+      for (const link of document.querySelectorAll('#app a[href^="/"]')) {
+        link.setAttribute('href','#'+link.getAttribute('href'));
+      }
+      const skip = document.querySelector('#app a[href="#main"]');
+      if (skip) skip.setAttribute('href','#'+path+'#main');
+      window.scrollTo(0,0);
+    }
+    if (anchor) document.getElementById(anchor)?.scrollIntoView();
+  }
+  window.addEventListener('hashchange',update);
+  update();
+</script>
+</body>
+</html>
