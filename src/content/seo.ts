@@ -25,7 +25,7 @@ export const seo = {
   education: {
     title: "AI Automation for Education Businesses",
     description:
-      "Call every lead within minutes, book counselling sessions and follow up on WhatsApp. For study-abroad, upskilling and exam-coaching businesses.",
+      "Admissions enquiry replies, callbacks and counselling booking workflows for study-abroad, upskilling and coaching businesses. Scope agreed on a free call.",
     path: "/education",
   },
   audit: {
@@ -43,13 +43,13 @@ export const seo = {
   security: {
     title: "Security & Patient Data",
     description:
-      "How we handle patient data: AI disclosure on every call, accounts you own, no model training on your data, and support for the DPDP Act.",
+      "How we handle patient data: AI disclosure, account ownership arrangements, no model training on patient data, and deployment-specific retention.",
     path: "/security",
   },
   work: {
     title: "Demo & Sample Report",
     description:
-      "Try our demo clinic chat and see the monthly report your clinic would get. No invented case studies, only what you can check yourself.",
+      "Try a fictional clinic chat and view a sample monthly report from the optional Managed Plan. Demo bookings are simulated; sample numbers are not client results.",
     path: "/work",
   },
   about: {
@@ -59,9 +59,9 @@ export const seo = {
     path: "/about",
   },
   contact: {
-    title: "Book a Free 20-Minute Call",
+    title: "Request a Free 20-Minute Call",
     description:
-      "Tell us about your clinic. We reply within 6 working hours to fix a time, and you'll leave knowing what's worth automating first.",
+      "Tell us about your clinic workflow. We reply within 6 working hours to arrange a free call about scope and whether an audit is appropriate.",
     path: "/contact",
   },
 } as const;

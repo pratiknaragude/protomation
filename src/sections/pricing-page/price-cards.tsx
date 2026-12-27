@@ -23,6 +23,7 @@ export function PriceCards() {
                   </span>
                 )}
                 <h2 className="font-display text-title font-semibold text-bone">{card.name}</h2>
+                <p className="mt-3 text-sm text-ash">{card.bestFor}</p>
                 <p className="mt-6 font-display text-[clamp(2rem,1.6rem+1.2vw,2.6rem)] leading-tight font-semibold text-bone">
                   {card.price}
                 </p>

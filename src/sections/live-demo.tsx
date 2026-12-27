@@ -15,6 +15,7 @@ export function LiveDemo({ id = "demo" }: { id?: string }) {
             {demo.title}
           </RevealText>
           <p className="mt-6 max-w-sm text-lede text-ash">{demo.lead[mode]}</p>
+          <p className="mt-4 max-w-sm text-sm text-smoke">Fictional clinic and sample answers. Demo bookings do not create a real appointment. Please do not share patient information.</p>
           {mode !== "none" && (
             <div className="mt-10">
               <DemoCallCard />

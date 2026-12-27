@@ -1,9 +1,9 @@
 /** /work copy. The sample report is dummy data for a fictional clinic and says so. */
 
 export const workHero = {
-  eyebrow: "Work",
-  title: "Proof you can check yourself.",
-  lead: "Try the demo, and see the report you'd get every month.",
+  eyebrow: "Demo & sample",
+  title: "Try the clinic demo and view a sample report.",
+  lead: "Try a fictional patient conversation. Then see an example of the monthly report included with the optional Managed Plan.",
 };
 
 export const sampleReport: {
@@ -14,7 +14,7 @@ export const sampleReport: {
   rows: { label: string; value: string; detail?: string }[];
   note: string;
 } = {
-  title: "Your monthly report",
+  title: "Sample monthly report",
   caption: "Sample with dummy data for a fictional clinic. Not a client result.",
   clinic: "Protomation Demo Clinic",
   month: "October (sample)",
@@ -26,9 +26,4 @@ export const sampleReport: {
     { label: "No-shows", value: "6" },
   ],
   note: "Most after-hours calls came between 8 and 10pm. Consider evening slots on Tuesdays.",
-};
-
-export const builtAlready = {
-  title: "Already built",
-  body: "An AI caller that phones new leads back, asks the qualifying questions and saves the answers.",
 };

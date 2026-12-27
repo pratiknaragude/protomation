@@ -38,7 +38,7 @@ const cost: FaqItem = {
 };
 const stop: FaqItem = {
   question: "What if we want to stop?",
-  answer: "Give 30 days' notice. Your number, accounts and data stay yours.",
+  answer: "The optional Managed Plan can be stopped with 30 days’ notice. Account ownership and handover arrangements are set out in your scope.",
 };
 
 export const homeFaqs: FaqItem[] = [integrations, speed, human, medical, languages, stop];
@@ -73,5 +73,5 @@ export const educationFaqs: FaqItem[] = [
     question: "Will it pressure students?",
     answer: "No. It follows up politely, and anyone who asks to stop is never contacted again.",
   },
-  cost,
+  { question: "What does admissions automation cost?", answer: "We scope admissions work separately from clinic builds. On the free call we discuss your channels, CRM and workflow, then explain the quote process." },
 ];

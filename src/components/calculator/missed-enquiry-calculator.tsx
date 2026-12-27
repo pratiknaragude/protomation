@@ -11,7 +11,6 @@ import {
   type Preset,
   type Vertical,
 } from "@/content/calculator";
-import { MANAGED_FROM_INR } from "@/content/pricing";
 
 const num = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
 const sig = new Intl.NumberFormat("en-IN", { maximumSignificantDigits: 3 });
@@ -26,11 +25,7 @@ function money(n: number) {
 
 const oneDecimal = (n: number) => (n >= 100 ? num.format(Math.round(n)) : n.toFixed(1).replace(/\.0$/, ""));
 
-function breakEven(value: number | null, unit: string) {
-  if (value === null) return "—";
-  if (value < 1) return `Less than 1 ${unit.replace(/s$/, "")}`;
-  return `${oneDecimal(value)} ${unit}`;
-}
+
 
 type Props = { vertical: Vertical; initialPreset?: string };
 
@@ -162,14 +157,7 @@ export function MissedEnquiryCalculator({ vertical, initialPreset }: Props) {
                 {oneDecimal(result.patientsLost)}
               </dd>
             </div>
-            <div>
-              <dt className="text-sm text-ash">
-                {copy.breakEvenLabel} ({money(MANAGED_FROM_INR)})
-              </dt>
-              <dd className="mt-1 font-display text-2xl font-semibold text-bone tabular-nums">
-                {breakEven(result.breakEvenPatients, copy.lostUnit)}
-              </dd>
-            </div>
+
           </dl>
           <p className="mt-8 text-sm text-smoke">{copy.disclaimer}</p>
           <Link

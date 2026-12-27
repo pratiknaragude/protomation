@@ -74,7 +74,7 @@ export default async function OpengraphImage() {
             bottom: 70,
             display: "flex",
             flexDirection: "column",
-            fontSize: 92,
+            fontSize: 76,
             fontWeight: 600,
             lineHeight: 0.92,
             letterSpacing: "-0.02em",

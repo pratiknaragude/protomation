@@ -65,11 +65,11 @@ export function Hero({ actions }: { actions: ReactNode }) {
           style={{ "--i": 0 } as CSSProperties}
           className="mb-5 text-sm font-medium text-smoke sm:mb-7"
         >
-          {siteConfig.audiences.join(" · ")}
+          AI automation for clinics · {siteConfig.audiences.join(" · ")}
         </p>
         <h1
           id="hero-title"
-          className="max-w-[20ch] font-display text-[clamp(2.6rem,0.9rem+6.6vw,8.25rem)] leading-[0.92] tracking-[-0.02em] font-semibold text-bone"
+          className="max-w-[24ch] font-display text-[clamp(2.15rem,0.8rem+5vw,6rem)] leading-[0.92] tracking-[-0.02em] font-semibold text-bone"
         >
           <Line index={1}>{siteConfig.headline.lines[0]}</Line>
           <Line index={2}>
@@ -92,6 +92,7 @@ export function Hero({ actions }: { actions: ReactNode }) {
           </div>
           <div data-fade className="lg:col-span-5 lg:justify-self-end" style={{ "--i": 0 } as CSSProperties}>
             {actions}
+            <p className="mt-4 max-w-md text-sm text-ash">We check your workflow and software before quoting a build. Ongoing management is optional.</p>
           </div>
         </div>
       </div>

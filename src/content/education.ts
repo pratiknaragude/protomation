@@ -2,31 +2,31 @@
 
 export const educationHero = {
   eyebrow: "For education businesses",
-  title: "Every lead called within minutes. Every counselling session booked.",
-  lead: "For study-abroad consultancies, upskilling academies and exam coaching.",
+  title: "Automate admissions enquiries, callbacks and counselling bookings.",
+  lead: "We set up enquiry replies, callbacks, qualification and calendar booking for study-abroad, upskilling and coaching businesses, so counsellors spend less time chasing leads.",
 };
 
 export const audiences = [
-  { title: "Study abroad", body: "Students compare consultancies. The first useful call wins." },
-  { title: "Upskilling", body: "Forms filled at night are forgotten by morning." },
-  { title: "Exam coaching", body: "Enquiries spike around results. Every one gets an answer." },
+  { title: "Study abroad", body: "Collect course, intake and eligibility details before a counsellor calls." },
+  { title: "Upskilling", body: "Send an initial reply and pass course enquiries to your admissions team." },
+  { title: "Exam coaching", body: "Handle common questions and offer counselling slots during enquiry peaks." },
 ];
 
 export const adultsOnly = "We work with adult learners and their families, not schools.";
 
 export const admissionsJobs = {
-  title: "The same five jobs, for admissions.",
+  title: "From a new enquiry to a booked counselling session.",
   jobs: [
-    { title: "Call", body: "New leads called within minutes." },
+    { title: "Call", body: "Contact new leads on an agreed schedule." },
     { title: "Qualify", body: "Course, intake, budget and eligibility." },
     { title: "Book", body: "A counselling session in your calendar." },
     { title: "Follow up", body: "Polite reminders on WhatsApp." },
-    { title: "Report", body: "Leads, sessions and enrollments each month." },
+    { title: "Report", body: "Agree which lead and booking measures your team needs." },
   ],
 };
 
 export const educationCalculator = {
-  title: "What are slow callbacks costing you?",
+  title: "Estimate the opportunity behind slow callbacks.",
   lead: "Change the numbers to match your business.",
 };
 

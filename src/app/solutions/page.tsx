@@ -32,7 +32,7 @@ export default function SolutionsPage() {
         {solutionsHero.lead}
       </PageHero>
 
-      <nav aria-label="Solutions" className="shell -mt-4 mb-16 flex flex-wrap gap-2.5 sm:mb-20">
+      <nav aria-label="Solutions" className="shell relative mb-16 flex flex-wrap gap-2.5 sm:mb-20">
         {solutions.map((s) => (
           <Link
             key={s.id}
@@ -61,6 +61,7 @@ export default function SolutionsPage() {
                 {s.title}
               </h2>
               <p className="mt-4 text-lede text-ash">{s.line}</p>
+              <Link href="/contact" className="mt-6 inline-block text-bone underline underline-offset-4">Discuss this workflow →</Link>
             </div>
             <dl className="grid gap-8 sm:grid-cols-3 lg:col-span-7 lg:col-start-6">
               {s.points.map((point) => (
@@ -75,6 +76,7 @@ export default function SolutionsPage() {
       ))}
 
       <Process />
+      <section className="shell py-12"><h2 className="font-display text-title text-bone">Choose the scope before you build</h2><p className="mt-4 max-w-2xl text-ash">Each build covers the workflows in your quote. Software compatibility, provider charges and staff handoff are checked in the audit. Monitoring and monthly reporting are part of the optional Managed Plan.</p><Link href="/pricing" className="mt-5 inline-block text-bone underline underline-offset-4">Compare setup and support prices →</Link></section>
 
       <section aria-labelledby="needs-title" className="py-16 sm:py-24">
         <div className="shell grid gap-10 lg:grid-cols-12">

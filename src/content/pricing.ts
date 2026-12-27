@@ -34,6 +34,7 @@ export type PriceCard = {
   id: "audit" | "single" | "system" | "managed";
   name: string;
   price: string;
+  bestFor: string;
   cadence: string;
   badge?: string;
   includes: string[];
@@ -44,6 +45,7 @@ export type PriceCard = {
 export const priceCards: PriceCard[] = [
   {
     id: "audit",
+    bestFor: "Choose what to automate before commissioning a build.",
     name: AUDIT_NAME,
     price: inr(PRICES.audit),
     cadence: "One-time · credited against your build",
@@ -52,28 +54,31 @@ export const priceCards: PriceCard[] = [
   },
   {
     id: "single",
+    bestFor: "Start with one defined task, such as booking or reminders.",
     name: "Single automation",
     price: `from ${inr(PRICES.singleFrom)}`,
     cadence: "One-time",
-    includes: ["One automation, such as booking or reminders", "Connected to your tools", "30 days of fixes after launch"],
-    cta: { label: "Book a free 20-min call", href: "/contact" },
+    includes: ["One automation, such as booking or reminders", "Connected to supported tools, checked in the audit", "30 days of fixes after launch"],
+    cta: { label: "Request a free 20-min call", href: "/contact" },
   },
   {
     id: "system",
+    bestFor: "Connect several agreed workflows at one clinic location.",
     name: "Full clinic system",
     price: `from ${inr(PRICES.systemFrom)}`,
     cadence: "One-time · one location",
-    includes: ["Booking, chat and follow-ups together", "Voice, reports or software workflows as needed", "30 days of fixes after launch"],
-    note: "Chains are quoted individually.",
-    cta: { label: "Book a free 20-min call", href: "/contact" },
+    includes: ["Booking, chat and follow-ups together", "Additional channels and workflows defined in your quote", "30 days of fixes after launch"],
+    note: "Scope and channels are agreed before building. Chains are quoted individually.",
+    cta: { label: "Request a free 20-min call", href: "/contact" },
   },
   {
     id: "managed",
+    bestFor: "Have us monitor and maintain the agreed workflows after launch.",
     name: "Managed Plan",
     price: `from ${inr(PRICES.managedFrom)}`,
     cadence: "per month · optional",
-    includes: ["Monitoring and alerts", "Updates when anything changes", "A monthly report", "Support within 6 working hours"],
-    cta: { label: "Book a free 20-min call", href: "/contact" },
+    includes: ["Monitoring and alerts", "Updates to the agreed workflows", "A monthly report", "Support within 6 working hours"],
+    cta: { label: "Request a free 20-min call", href: "/contact" },
   },
 ];
 
@@ -86,6 +91,8 @@ export const pricingTeaser = [
 ];
 
 export const pricingNotes = [
+  "Builds include 30 days of fixes to the agreed workflow. New features and ongoing changes are scoped separately.",
+  "Starting prices depend on the selected workflow, channels, integrations and locations. The audit produces a fixed scope and quote.",
   "Call and message charges are billed by the providers to your own accounts.",
   "Prices exclude GST where applicable. Outside India? We quote in USD.",
 ];
@@ -107,7 +114,7 @@ export const pricingFaqs = [
   },
   {
     question: "Is the Managed Plan required?",
-    answer: "No. It's optional, month to month.",
+    answer: "No. It is optional, month to month. Builds include 30 days of fixes; after that, without the plan, your team is responsible for monitoring and ongoing changes are quoted separately.",
   },
   {
     question: "What do calls and messages cost?",
@@ -115,7 +122,7 @@ export const pricingFaqs = [
   },
   {
     question: "How do payments work?",
-    answer: "The audit upfront. Builds in two halves: half to start, half when the pilot meets its target. UPI or bank transfer.",
+    answer: "The audit is paid upfront. Builds are paid in two halves: half to start, half when the pilot meets the target agreed in your scope. UPI or bank transfer.",
   },
   {
     question: "Do prices include GST?",

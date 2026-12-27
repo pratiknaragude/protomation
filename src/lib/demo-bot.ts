@@ -93,7 +93,7 @@ const intents: { test: RegExp; reply: BotReply }[] = [
     test: /\b(thanks|thank you|ok|okay|great|perfect)\b/i,
     reply: {
       text: "You're welcome. Want one of these answering your own clinic's enquiries?",
-      cta: { label: "Book a free 20-min call", href: "/contact" },
+      cta: { label: "Request a free 20-min call", href: "/contact" },
     },
   },
 ];

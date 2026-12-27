@@ -15,9 +15,10 @@ const product = [
 ];
 
 const company = [
-  { label: "Work", href: "/work" },
+  { label: "Demo & sample", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
+  { label: "Careers", href: "/careers" },
 ];
 
 export function Footer() {

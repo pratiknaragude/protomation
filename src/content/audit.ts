@@ -5,7 +5,7 @@ const price = `₹${new Intl.NumberFormat("en-IN").format(PRICES.audit)}`;
 
 export const auditHero = {
   eyebrow: AUDIT_NAME,
-  title: "Find out what's worth automating first.",
+  title: "Get a clinic automation plan and a fixed build quote.",
   lead: `We map how your clinic runs and give you a plan and a fixed quote. ${price}, credited against your build.`,
 };
 
@@ -22,6 +22,6 @@ export const audit = {
   timing: "Ready within 7 working days.",
   price,
   priceTerms: `Paid upfront by UPI or bank transfer. Credited in full if you build within ${CREDIT_WINDOW_DAYS} days. GST extra where applicable.`,
-  whyPaid: "It's real work. If you go ahead, it costs you nothing extra.",
+  whyPaid: "You receive a written plan and walkthrough, whether or not you commission a build. The audit fee is credited in full if you start a build within the 30-day window.",
   next: "Start with a free 20-minute call.",
 };

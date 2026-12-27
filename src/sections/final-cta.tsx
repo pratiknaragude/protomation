@@ -7,8 +7,8 @@ type FinalCtaProps = { title?: string; lead?: string };
 
 /** Every page ends here: one headline, the CTA pair, and the direct ways to reach us (COPY.md §2.13). */
 export function FinalCta({
-  title = "Find out how many patients you're missing.",
-  lead = "A free 20-minute call. We'll tell you honestly whether it would pay for itself.",
+  title = "Find the first clinic task worth automating.",
+  lead = "Tell us where your team spends time on repeat work. On a free 20-minute call, we discuss a possible first workflow and whether an audit would help.",
 }: FinalCtaProps) {
   return (
     <section aria-labelledby="cta-title" className="relative overflow-hidden py-24 sm:py-36">

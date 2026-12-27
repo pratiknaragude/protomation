@@ -22,6 +22,7 @@ export function SpecialtySection({ specialty, calculatorHref }: { specialty: Spe
               </li>
             ))}
           </ul>
+          <Link href="/solutions" className="mt-8 block text-bone underline underline-offset-4">See workflow scope and requirements →</Link>
           {specialty.cta && calculatorHref && (
             <Link
               href={calculatorHref}

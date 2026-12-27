@@ -61,11 +61,12 @@ export default function EducationPage() {
         </div>
       </section>
 
+      <section className="shell py-16"><h2 className="font-display text-title text-bone">How we set up your admissions workflow</h2><p className="mt-4 max-w-2xl text-ash">Start with a free call about your enquiry sources and CRM. We then agree the scope and quote process, check supported connections, and pilot the workflow with your team before rollout. You provide approved answers, qualification questions and staff handoff rules. Ongoing support and reporting are scoped separately.</p></section>
       <CalculatorSection vertical="education" title={educationCalculator.title} lead={educationCalculator.lead} />
-      <Faq items={educationFaqs} title="Questions from admissions teams." />
+      <Faq items={educationFaqs} title="Questions from admissions teams." pricingLink={false} />
       <FinalCta
-        title="Find out how many enrollments you're missing."
-        lead="A free 20-minute call. We'll tell you honestly whether it would pay for itself."
+        title="Choose the first admissions task to automate."
+        lead="Tell us about your enquiry channels and CRM. We discuss scope and the quote process on a free 20-minute call."
       />
     </>
   );

@@ -16,7 +16,7 @@ const label = "mb-2 block text-sm font-medium text-smoke";
 const chevron =
   "appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 fill=%22none%22 stroke=%22%23999%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22><path d=%22m4 6 4 4 4-4%22/></svg>')] bg-[position:right_1rem_center] bg-no-repeat pr-12";
 
-/** The "Book a free call" form (COPY.md §11). Works without JavaScript: it is a plain form posting to a server action. */
+/** The "Request a free call" form (COPY.md §11). Works without JavaScript: it is a plain form posting to a server action. */
 export function LeadForm() {
   const [state, action, pending] = useActionState(submitLead, initial);
   const formRef = useRef<HTMLFormElement>(null);
@@ -93,7 +93,7 @@ export function LeadForm() {
   return (
     <form ref={formRef} action={action} onSubmit={onSubmit} noValidate className="space-y-5" aria-describedby={state.status === "error" ? "form-status" : undefined}>
       <div className="flex items-center justify-between gap-4 border-b border-white/[0.06] pb-3 text-sm">
-        <span className="font-medium text-bone">Book a free call</span>
+        <span className="font-medium text-bone">Request a free call</span>
         <span className="text-right text-smoke">Reply {siteConfig.contact.responseTimeShort}</span>
       </div>
 

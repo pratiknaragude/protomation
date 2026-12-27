@@ -14,8 +14,8 @@ export type Specialty = {
 
 export const clinicsHero = {
   eyebrow: "For clinics",
-  title: "AI automation for clinics where every patient counts.",
-  lead: "Bookings, follow-ups, reports and admin, automated for your specialty."
+  title: "Handle patient enquiries and follow-ups across your clinic.",
+  lead: "Choose a workflow for your specialty. We check your tools, agree what staff should handle and pilot the workflow before rollout."
 };
 
 export const specialties: Specialty[] = [
@@ -24,7 +24,7 @@ export const specialties: Specialty[] = [
     short: "IVF & fertility",
     preset: "ivf",
     title: "IVF & fertility centres",
-    intro: "Couples call several centres in one evening. The first kind, clear answer wins the visit.",
+    intro: "When a couple asks about a first consultation, share your approved information and offer a booking. Medical questions go to the clinic team.",
     does: [
       "Answers enquiries warmly, after hours too",
       "Books consults and sends reminders",
@@ -37,9 +37,9 @@ export const specialties: Specialty[] = [
     short: "Dermatology & hair",
     preset: "derm-hair",
     title: "Dermatology & hair clinics",
-    intro: "Most enquiries start on Instagram with two words: “how much?”",
+    intro: "When a lead asks about fees, share approved information and offer a consultation. Treatment suitability stays with your clinicians.",
     does: [
-      "Replies to Instagram and WhatsApp leads in seconds",
+      "Replies through the agreed enquiry channels",
       "Books consults and sends reminders",
       "Follows up after treatment",
     ],
@@ -50,7 +50,7 @@ export const specialties: Specialty[] = [
     short: "Dental",
     preset: "dental",
     title: "Dental clinics and chains",
-    intro: "Implant and aligner patients compare two or three clinics before they book.",
+    intro: "Follow up on treatment enquiries and send recall reminders, with staff handling questions about the treatment plan.",
     does: [
       "Books appointments for every branch",
       "Follows up on treatment plans",
@@ -63,7 +63,7 @@ export const specialties: Specialty[] = [
     short: "Diagnostic labs",
     preset: "diagnostics",
     title: "Diagnostic labs",
-    intro: "Home collection is booked early, often for a parent. A fast, confirmed slot wins.",
+    intro: "When a patient requests home collection, check the agreed area and booking rules. Your team handles exceptions and clinical questions.",
     does: [
       "Books home collection by area",
       "Sends reports on WhatsApp automatically",

@@ -14,9 +14,9 @@ export const securityHero = {
 export const practices = [
   { title: "Callers are told", body: "Every call says it's an AI assistant and may be recorded." },
   { title: "People take over", body: "You decide when. Medical questions always go to your doctors." },
-  { title: "Your accounts", body: "Phone, WhatsApp and AI accounts in your name wherever possible." },
+  { title: "Your accounts", body: "Phone, WhatsApp and AI accounts in your name wherever possible. Your scope identifies any exceptions and who has access." },
   { title: "No AI training", body: "We never train AI on your data or your patients' data." },
-  { title: "Kept as long as you choose", body: "Recordings are deleted when you say. Ask, and we delete sooner." },
+  { title: "Kept as long as you choose", body: "We agree recording retention and deletion arrangements in your scope and data processing agreement, including any provider limits." },
   { title: "A data processing agreement", body: "Signed with every client before any patient data is handled." },
 ];
 

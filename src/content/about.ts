@@ -6,10 +6,10 @@ export const aboutHero = {
 };
 
 export const founderBio =
-  "Pratik Naragude helps businesses use AI to grow their reach. Today he focuses on clinics: the bookings, follow-ups and admin that slip through the gaps. He builds every automation himself and stays your contact from the first call.";
+  "Pratik Naragude designs and builds the enquiry, booking and follow-up workflows your clinic chooses to automate. He is your contact through setup. Builds include 30 days of fixes after launch; ongoing monitoring and monthly reporting are part of the optional Managed Plan.";
 
 export const principles = [
-  { title: "Measured in bookings", body: "Every month you see how many consults it booked." },
+  { title: "Measure the workflow you choose", body: "We agree a pilot target before building. The optional Managed Plan includes a monthly report." },
   { title: "People stay in charge", body: "Your team sets the rules and can take over anytime." },
   { title: "No invented results", body: "We publish client numbers only with permission." },
 ];

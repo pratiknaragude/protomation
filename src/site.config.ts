@@ -27,8 +27,8 @@ export const siteConfig = {
    * Both renderers follow that rule; change it in one and change it in the other.
    */
   headline: {
-    lines: ["Every Patient", "Booked And", "Automatically."],
-    hot: "Followed Up.",
+    lines: ["Automate Patient", "Enquiries,", "And Follow-ups."],
+    hot: "Bookings,",
   },
   /** Who the site says it is for, shown above the headline. Keep in step with src/content/clinics.ts. */
   audiences: ["IVF", "Dermatology & Hair", "Dental", "Diagnostic labs"],
@@ -93,7 +93,7 @@ export const siteConfig = {
     { label: "Solutions", href: "/solutions" },
     { label: "Education", href: "/education" },
     { label: "Pricing", href: "/pricing" },
-    { label: "Work", href: "/work" },
+    { label: "Demo & sample", href: "/work" },
     { label: "About", href: "/about" },
   ],
   /**

@@ -1,101 +1,159 @@
-/**
- * What we automate for clinics. Each solution's id is its anchor on /solutions; the old
- * service pages redirect to these. One line on the card, three short points on the page.
- */
-
+/** Selected clinic workflows; the audit confirms scope and compatibility before a build. */
 export type Solution = {
   id: string;
   title: string;
-  /** One line, for the homepage card. */
   line: string;
   points: { title: string; body: string }[];
 };
 
 export const solutionsHero = {
   eyebrow: "Solutions",
-  title: "Everything your clinic repeats every day, automated.",
-  lead: "Start with one automation. Add more when it pays for itself.",
+  title: "Automate your clinic's booking, follow-up and admin workflows.",
+  lead: "We build the workflows you choose and connect supported tools. Start with one task; your fixed quote specifies the channels, integrations and staff handoff included.",
 };
 
 export const solutions: Solution[] = [
   {
-    id: "booking",
-    title: "Appointment booking",
-    line: "Patients book themselves, day or night.",
-    points: [
-      { title: "Anywhere", body: "From WhatsApp, your website or a call." },
-      { title: "Real slots", body: "From your calendar or clinic software." },
-      { title: "Changes handled", body: "Reschedules and cancellations too." },
-    ],
+    "id": "booking",
+    "title": "Appointment booking",
+    "line": "Offer available appointments without repeating the same scheduling conversation.",
+    "points": [
+      {
+        "title": "What we set up",
+        "body": "Booking through agreed channels, with slots from a supported calendar or clinic system."
+      },
+      {
+        "title": "What patients can do",
+        "body": "Request a booking, reschedule or cancel using the rules your clinic approves."
+      },
+      {
+        "title": "What your team handles",
+        "body": "Exceptions and requests that need staff attention. We check calendar compatibility before quoting."
+      }
+    ]
   },
   {
-    id: "follow-ups",
-    title: "Reminders & follow-ups",
-    line: "Fewer no-shows, more patients coming back.",
-    points: [
-      { title: "Reminders", body: "Before every appointment." },
-      { title: "Follow-ups", body: "After treatment, and when a recall is due." },
-      { title: "Your choice", body: "On WhatsApp, email or a voice call." },
-    ],
+    "id": "follow-ups",
+    "title": "Reminders & follow-ups",
+    "line": "Send agreed reminders without keeping a separate daily calling list.",
+    "points": [
+      {
+        "title": "What we set up",
+        "body": "Appointment reminders, recall messages or follow-ups on the schedule you approve."
+      },
+      {
+        "title": "What you provide",
+        "body": "Approved wording and rules for when messages should stop or be rescheduled."
+      },
+      {
+        "title": "What your team handles",
+        "body": "Replies and delivery exceptions under an agreed handoff process. Outcomes depend on patient response."
+      }
+    ]
   },
   {
-    id: "chat",
-    title: "WhatsApp & website chat",
-    line: "Patient questions answered in seconds.",
-    points: [
-      { title: "Always on", body: "On WhatsApp and your website." },
-      { title: "Your answers", body: "Only what you approve." },
-      { title: "Hands over", body: "To your team when a patient asks." },
-    ],
+    "id": "chat",
+    "title": "WhatsApp & website chat",
+    "line": "Answer routine questions from clinic-approved information and pass other requests to staff.",
+    "points": [
+      {
+        "title": "What we set up",
+        "body": "A chat workflow using your approved timings, fees and booking information."
+      },
+      {
+        "title": "What you provide",
+        "body": "A connected WhatsApp Business account or website, and a contact for updating answers."
+      },
+      {
+        "title": "What your team handles",
+        "body": "Medical questions and unresolved enquiries. We agree the handoff and availability before launch."
+      }
+    ]
   },
   {
-    id: "voice",
-    title: "AI voice receptionist",
-    line: "Calls and missed calls, answered.",
-    points: [
-      { title: "Every call", body: "Answered straight away, at any hour." },
-      { title: "Missed calls", body: "Called back within minutes." },
-      { title: "Languages", body: "Hindi or English, Marathi on request." },
-    ],
+    "id": "voice",
+    "title": "AI voice receptionist",
+    "line": "Handle routine call types while your team focuses on patients in the clinic.",
+    "points": [
+      {
+        "title": "What we set up",
+        "body": "An agreed inbound or callback workflow with AI disclosure and staff handoff rules."
+      },
+      {
+        "title": "What we check",
+        "body": "Your number or forwarding setup, call types and supported languages. Hindi or English; others assessed on request."
+      },
+      {
+        "title": "What your team handles",
+        "body": "Medical or unusual requests. Availability and transfer arrangements are defined in the scope."
+      }
+    ]
   },
   {
-    id: "ads",
-    title: "Ad lead handling",
-    line: "Meta and Google leads contacted in minutes.",
-    points: [
-      { title: "Fast", body: "Called or messaged within minutes." },
-      { title: "Qualified", body: "And booked, or handed to your team." },
-      { title: "Tracked", body: "From ad to visit." },
-    ],
+    "id": "ads",
+    "title": "Ad lead handling",
+    "line": "Collect useful enquiry details and help interested leads reach the booking step.",
+    "points": [
+      {
+        "title": "What we set up",
+        "body": "A contact and qualification workflow for agreed Meta or Google lead sources."
+      },
+      {
+        "title": "What you provide",
+        "body": "Qualification questions, contact rules and a supported CRM or calendar destination."
+      },
+      {
+        "title": "What your team receives",
+        "body": "Lead details and requests that need a person. Contact timing and tracking are agreed for your setup."
+      }
+    ]
   },
   {
-    id: "reports",
-    title: "Reports on WhatsApp",
-    line: "Lab reports and prescriptions, sent automatically.",
-    points: [
-      { title: "Sent automatically", body: "Lab reports, prescriptions and invoices." },
-      { title: "No queues", body: "Patients don't come back just to collect." },
-      { title: "With consent", body: "Only to patients who agreed." },
-    ],
+    "id": "reports",
+    "title": "Reports on WhatsApp",
+    "line": "Reduce manual document sending and collection enquiries.",
+    "points": [
+      {
+        "title": "What we set up",
+        "body": "Delivery of approved reports, prescriptions or invoices from a supported source."
+      },
+      {
+        "title": "What we check",
+        "body": "The document source, recipient checks, consent and delivery rules before connecting the workflow."
+      },
+      {
+        "title": "What your team handles",
+        "body": "Failed deliveries and exceptions. The workflow sends approved documents; it does not interpret medical results."
+      }
+    ]
   },
   {
-    id: "workflows",
-    title: "Hospital-software workflows",
-    line: "Less re-typing, fewer missed tasks.",
-    points: [
-      { title: "Connected", body: "Your clinic software, WhatsApp, calendar and sheets." },
-      { title: "No re-typing", body: "Patient details move on their own." },
-      { title: "Daily summaries", body: "Alerts and summaries for your team." },
-    ],
-  },
+    "id": "workflows",
+    "title": "Clinic software workflows",
+    "line": "Move agreed information between supported tools to reduce repeat data entry.",
+    "points": [
+      {
+        "title": "What we set up",
+        "body": "Named fields and tasks connected between your clinic software, calendar, WhatsApp or sheets."
+      },
+      {
+        "title": "What we check",
+        "body": "Supported connections or exports, permissions and which system controls each update."
+      },
+      {
+        "title": "What your team handles",
+        "body": "Errors and tasks outside the agreed workflow. Alerts and manual fallback are defined before launch."
+      }
+    ]
+  }
 ];
 
 export const needs = {
-  title: "What we need from you",
+  title: "What we need from your clinic",
   items: [
-    "One person who knows how your clinic runs",
-    "Access to your calendar, software and WhatsApp",
-    "The answers you're happy for patients to get",
-    "A few hours in the first two weeks",
+    "One person who knows the workflow and can approve it",
+    "Access to the supported tools named in your scope",
+    "Approved answers, messages and staff handoff rules",
+    "Time to review the pilot and check the agreed target",
   ],
 };

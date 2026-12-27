@@ -31,7 +31,7 @@ export default function ClinicsPage() {
         {clinicsHero.lead}
       </PageHero>
 
-      <nav aria-label="Specialties" className="shell -mt-4 mb-16 flex flex-wrap gap-2.5 sm:mb-20">
+      <nav aria-label="Specialties" className="shell relative mb-16 flex flex-wrap gap-2.5 sm:mb-20">
         {specialties.map((s) => (
           <Link
             key={s.id}

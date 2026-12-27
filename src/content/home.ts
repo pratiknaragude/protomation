@@ -7,23 +7,23 @@
 
 export const hero = {
   subhead:
-    "Appointment booking, reminders, WhatsApp chat, follow-ups, reports and the admin inside your hospital software. Done by AI, set up by us.",
+    "Protomation sets up WhatsApp, website and phone workflows for your clinic, so your team spends less time answering routine questions and chasing appointments. Start with one workflow, connected to your existing tools.",
 };
 
 export const leaks = {
   eyebrow: "Where clinics lose patients",
-  title: "Small gaps, every day.",
+  title: "Missed enquiries and forgotten follow-ups cost your clinic opportunities.",
   lead: "An unanswered enquiry. A forgotten follow-up. A report nobody sent.",
   moments: [
     {
       when: "A patient enquires at 9:40pm",
-      without: "Seen next morning. They booked elsewhere.",
-      with: "Answered and booked in minutes.",
+      without: "Seen next morning. The patient may have booked elsewhere.",
+      with: "An approved reply and a way to book, even after hours.",
     },
     {
       when: "A patient is due for a follow-up",
       without: "Nobody remembers to call.",
-      with: "Reminded on WhatsApp, and rebooked.",
+      with: "A WhatsApp reminder with a way to request another appointment.",
     },
     {
       when: "A lab report is ready",
@@ -34,12 +34,12 @@ export const leaks = {
 };
 
 export const whatWeAutomate = {
-  title: "What we automate.",
+  title: "Clinic tasks we can automate for your team.",
   link: { label: "See all solutions", href: "/solutions" },
 };
 
 export const demo = {
-  title: "Try it yourself.",
+  title: "Try a patient enquiry in our clinic demo.",
   lead: {
     call: "Call our demo clinic and book a pretend consult. It takes two minutes.",
     recording: "Listen to a call with our demo clinic, or chat with it below.",
@@ -49,17 +49,17 @@ export const demo = {
 
 export const calculatorIntro = {
   eyebrow: "Calculator",
-  title: "What are missed enquiries costing you?",
+  title: "Estimate the opportunity behind missed enquiries.",
   lead: "Change the numbers to match your clinic.",
 };
 
 export const whoItsFor = {
-  title: "Built for clinics where every patient counts.",
+  title: "Workflows for IVF, skin, dental clinics and diagnostic labs.",
   cards: [
-    { title: "IVF & fertility", body: "Couples call several centres in one evening.", href: "/clinics#ivf" },
-    { title: "Dermatology & hair", body: "Leads ask “how much?” at all hours.", href: "/clinics#dermatology-hair" },
-    { title: "Dental", body: "Patients compare clinics before they book.", href: "/clinics#dental" },
-    { title: "Diagnostic labs", body: "Home collection, booked early, often for parents.", href: "/clinics#diagnostic-labs" },
+    { title: "IVF & fertility", body: "Answer consultation questions and offer a booking.", href: "/clinics#ivf" },
+    { title: "Dermatology & hair", body: "Reply with approved fees and help patients book.", href: "/clinics#dermatology-hair" },
+    { title: "Dental", body: "Follow up on treatment enquiries and recalls.", href: "/clinics#dental" },
+    { title: "Diagnostic labs", body: "Coordinate home collection and report delivery.", href: "/clinics#diagnostic-labs" },
   ],
   education: {
     text: "Run a study-abroad or coaching business?",
@@ -78,14 +78,14 @@ export const processSteps = [
   { title: "Clinic Automation Audit", when: "Week 1", body: "We map how your clinic runs and give you a plan and a fixed quote." },
   { title: "Pilot", when: "Weeks 2–3", body: "One automation first, with an agreed target. The second half of the build is due when it's met." },
   { title: "Go live", when: "Weeks 3–6", body: "Rolled out across your clinic." },
-  { title: "Managed", when: "Optional", body: "We monitor it and report every month." },
+  { title: "Managed", when: "Optional", body: "The optional Managed Plan adds monitoring, updates and a monthly report." },
 ];
 
 export const dataTrust = {
   title: "Patient data, handled properly.",
   points: [
     "Patients are told when they're talking to an AI.",
-    "Your data stays in accounts you own.",
+    "Accounts are set up in your name wherever possible; the scope explains any exceptions.",
     "We never train AI on your patients' data.",
     "A data processing agreement with every clinic, built to support the DPDP Act.",
   ],

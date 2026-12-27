@@ -1,25 +1,4 @@
-import Link from "next/link";
 import { JobApplicationForm } from "@/components/job-application-form";
-
-/** A compact homepage hiring signal that links to the full contract application form. */
-export function HiringNotice() {
-  return (
-    <div className="shell py-4 sm:py-6">
-      <Link
-        href="#contract-ml-role"
-        className="flex flex-col gap-4 rounded-card border border-filament/30 bg-filament/[0.06] px-5 py-5 transition-colors hover:border-filament/60 sm:flex-row sm:items-center sm:justify-between sm:px-7"
-      >
-        <div>
-          <span className="block text-sm font-medium text-smoke">Contract role · Freshers welcome</span>
-          <span className="mt-1 block font-display text-title font-semibold text-bone">We’re looking for machine learning talent for an upcoming project.</span>
-        </div>
-        <span className="inline-flex items-center gap-2 pl-7 text-sm font-semibold text-bone sm:pl-0">
-          View role details
-        </span>
-      </Link>
-    </div>
-  );
-}
 
 export function HiringSection() {
   return (

@@ -33,6 +33,7 @@ export const publicRoutes = [
   "/security",
   "/work",
   "/about",
+  "/careers",
   "/contact",
   "/privacy",
   "/terms",

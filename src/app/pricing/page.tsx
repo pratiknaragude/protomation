@@ -49,7 +49,7 @@ export default function PricingPage() {
       <JsonLd data={breadcrumbJsonLd("Pricing", seo.pricing.path)} />
       <JsonLd data={faqJsonLd(pricingFaqs)} />
       <JsonLd data={offersJsonLd} />
-      <PageHero eyebrow="Pricing" title="Clear prices. A fixed quote before you commit." />
+      <PageHero eyebrow="Pricing" title="Clinic automation setup and ongoing support prices." />
       <PriceCards />
       <Ownership />
       <PricingFaq />

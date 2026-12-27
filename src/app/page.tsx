@@ -17,31 +17,24 @@ import { Pricing } from "@/sections/pricing";
 import { About } from "@/sections/about";
 import { Faq } from "@/sections/faq";
 import { FinalCta } from "@/sections/final-cta";
-import { HiringNotice, HiringSection } from "@/sections/home/hiring";
 
 export const metadata: Metadata = pageMetadata(seo.home);
 
-/**
- * Clinics only (COPY.md §2). The order is the argument: what you get, where you lose
- * patients today, what the system does, try it, put a number on it, who it's for, how
- * we work, what continues monthly, data, prices, who we are, objections, and the ask.
- */
+/** Buyer journey: offer, problems, workflows, demo, delivery, fit, estimates, prices and trust. */
 export default function HomePage() {
   return (
     <>
       <JsonLd data={faqJsonLd(homeFaqs)} />
       <Hero actions={<CtaPair note={false} />} />
-      <HiringNotice />
       <WhyNow />
       <WhatWeAutomate />
       <LiveDemo />
-      <CalculatorSection />
-      <WhoItsFor />
       <Process />
-      <DataTrust />
+      <WhoItsFor />
+      <CalculatorSection />
       <Pricing />
+      <DataTrust />
       <About />
-      <HiringSection />
       <Faq />
       <FinalCta />
     </>

@@ -25,8 +25,8 @@ Based in Mumbai, India, working with clients worldwide. Founder: ${siteConfig.fo
 ## What we automate
 ${solutions.map((s) => `- ${s.title}: ${s.line}`).join("\n")}
 
-## Prices (INR, excluding GST where applicable)
-- ${AUDIT_NAME}: ${inr(PRICES.audit)}, credited in full against the build
+## Clinic prices (education work is scoped separately; INR, excluding GST where applicable)
+- ${AUDIT_NAME}: ${inr(PRICES.audit)}, credited against a build started within 30 days
 - Single automation: from ${inr(PRICES.singleFrom)}, one-time
 - Full clinic system: from ${inr(PRICES.systemFrom)}, one-time, one location
 - Managed Plan: from ${inr(PRICES.managedFrom)} per month, optional

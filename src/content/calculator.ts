@@ -40,21 +40,20 @@ type Field = { key: keyof CalculatorInputs; label: string; help?: string; max: n
 
 const shared = {
   disclaimer:
-    "Illustrative estimate based on your inputs, not a guarantee or a measured client result.",
-  cta: { label: "Get your real numbers with a Clinic Automation Audit", href: "/audit" },
+    "Illustrative scenario, not measured losses or a forecast. Assumes missed enquiries would book and convert at your selected rates. Revenue is before delivery costs, usage charges and tax; it is not profit or a break-even calculation.",
+  cta: { label: "Review your workflow with a Clinic Automation Audit", href: "/audit" },
 };
 
 export const calculatorCopy: Record<
   Vertical,
-  typeof shared & { presetLabel: string; breakEvenLabel: string; fields: Field[]; lostLabel: string; lostUnit: string; riskLabel: string }
+  typeof shared & { presetLabel: string; fields: Field[]; lostLabel: string; lostUnit: string; riskLabel: string }
 > = {
   clinic: {
     ...shared,
     presetLabel: "Specialty",
-    lostLabel: "Patients lost each month",
+    lostLabel: "Estimated missed treatment opportunities per month",
     lostUnit: "patients",
-    riskLabel: "Revenue at risk each month",
-    breakEvenLabel: "Patients needed each month to cover the Managed plan",
+    riskLabel: "Potential monthly revenue associated with missed enquiries",
     fields: [
       { key: "enquiries", label: "Enquiries per month", max: 5_000, step: 10 },
       { key: "missedPct", label: "Missed or slow to answer", max: 100, step: 1, unit: "%" },
@@ -65,11 +64,11 @@ export const calculatorCopy: Record<
   },
   education: {
     ...shared,
+    cta: { label: "Discuss your admissions workflow", href: "/contact" },
     presetLabel: "Business type",
-    lostLabel: "Enrollments lost each month",
+    lostLabel: "Estimated missed enrollment opportunities per month",
     lostUnit: "enrollments",
-    riskLabel: "Fees at risk each month",
-    breakEvenLabel: "Enrollments needed each month to cover the Managed plan",
+    riskLabel: "Potential monthly fees associated with missed leads",
     fields: [
       { key: "enquiries", label: "Leads per month", max: 10_000, step: 10 },
       { key: "missedPct", label: "Not called within 10 minutes", max: 100, step: 1, unit: "%" },

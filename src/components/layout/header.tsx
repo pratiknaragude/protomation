@@ -57,7 +57,7 @@ export function Header() {
           <Logo size="large" />
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-1 xl:flex">
           {siteConfig.nav.map((item) => {
             const active = pathname === item.href;
             return (
@@ -73,16 +73,16 @@ export function Header() {
           })}
         </nav>
 
-        {/* Below ~1024px the six nav links need the room; booking is in the menu and at the foot of every page */}
-        <div className="hidden items-center gap-4 min-[64rem]:flex">
+        {/* Below 1280px the six nav links need the room; booking is in the menu and at the foot of every page */}
+        <div className="hidden items-center gap-4 xl:flex">
           <ButtonLink href={siteConfig.contact.bookingUrl} className="whitespace-nowrap" data-event="cta_book_call">
-            Book a free call
+            Request a free call
           </ButtonLink>
         </div>
 
         <button
           type="button"
-          className="relative z-10 -mr-2 flex size-11 items-center justify-center rounded-full md:hidden"
+          className="relative z-10 -mr-2 flex size-11 items-center justify-center rounded-full xl:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -102,7 +102,7 @@ export function Header() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="fixed inset-0 top-18 z-0 overflow-y-auto bg-void sm:top-20 md:hidden"
+        className="fixed inset-0 top-18 z-0 overflow-y-auto bg-void sm:top-20 xl:hidden"
       >
         <nav aria-label="Mobile" className="shell flex flex-col gap-1 pt-8 pb-12">
           {siteConfig.nav.map((item, i) => (
@@ -123,7 +123,7 @@ export function Header() {
               className="w-full"
               data-event="cta_book_call"
             >
-              Book a free 20-min call
+              Request a free 20-min call
             </ButtonLink>
             {siteConfig.contact.whatsapp && (
               <a

@@ -14,7 +14,7 @@ export function CtaPair({ note = true, className }: { note?: boolean; className?
     <div className={className}>
       <div className="flex flex-wrap gap-3">
         <ButtonLink href={siteConfig.contact.bookingUrl} size="lg" data-event="cta_book_call">
-          Book a free 20-min call
+          Request a free 20-min call
         </ButtonLink>
         {demo.kind === "call" ? (
           <a
@@ -25,8 +25,8 @@ export function CtaPair({ note = true, className }: { note?: boolean; className?
             Call our demo clinic
           </a>
         ) : (
-          <ButtonLink href="/solutions" variant="ghost" size="lg">
-            See what we automate
+          <ButtonLink href="/#demo" variant="ghost" size="lg">
+            Try the clinic chat demo
           </ButtonLink>
         )}
       </div>
